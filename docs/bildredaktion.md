@@ -110,3 +110,28 @@ Die 24 Motive stehen in `src/lib/bilder.ts` unter Schlüsseln der Form `thema/<n
 ### Einbindung der Serie 4 (28.11.2026)
 
 Die elf Motive stehen in `src/lib/bilder.ts` unter `thema/<name>` (zum Beispiel `thema/bildbearbeitung`, `thema/video`, `thema/echtzeit`). Die bisherigen Sammelmotive `mediendesign-farbkonzept-layout.webp` und `3d-modellierung-materialstudie.webp` stehen nur noch bei Gestaltungsgrundlagen sowie 3D-Grundlagen und Materialien. Der Auftrag an die Bildlieferung steht in [bildauftrag-serie-4-medien.md](bildauftrag-serie-4-medien.md).
+
+## Serie 5
+
+| Dateiname | Alt-Text |
+| --- | --- |
+| [ratgeber-bildungsgutschein-checkliste-abhaken.webp](../public/bilder/ratgeber-bildungsgutschein-checkliste-abhaken.webp) | Eine Frau hakt auf einem Klemmbrett die Schritte einer Checkliste ab. |
+| [ratgeber-beratungsgespraech-stellenanzeigen-zeigen.webp](../public/bilder/ratgeber-beratungsgespraech-stellenanzeigen-zeigen.webp) | Ein Mann zeigt einer Beraterin markierte Stellenanzeigen. |
+| [ratgeber-ablehnung-brief-lesen-notizen.webp](../public/bilder/ratgeber-ablehnung-brief-lesen-notizen.webp) | Eine Frau liest einen Brief und macht sich dazu Notizen. |
+| [ratgeber-zwei-gutscheine-mappen-vergleichen.webp](../public/bilder/ratgeber-zwei-gutscheine-mappen-vergleichen.webp) | Ein Mann vergleicht zwei verschiedenfarbige Mappen. |
+| [ratgeber-weiterbildung-zuhause-haushaltsbuch.webp](../public/bilder/ratgeber-weiterbildung-zuhause-haushaltsbuch.webp) | Ein Mann führt am Esstisch ein Haushaltsbuch, daneben steht der Laptop mit dem Kurs. |
+| [ratgeber-kuendigung-frist-kalender-markieren.webp](../public/bilder/ratgeber-kuendigung-frist-kalender-markieren.webp) | Eine Frau markiert mit einem Brief in der Hand einen Termin im Wandkalender. |
+| [ratgeber-foerderwege-haftnotizen-ordnen.webp](../public/bilder/ratgeber-foerderwege-haftnotizen-ordnen.webp) | Eine Frau ordnet farbige Haftnotizen in vier Gruppen an einer Wand. |
+| [ratgeber-betrieb-weiterbildung-jahresplaner.webp](../public/bilder/ratgeber-betrieb-weiterbildung-jahresplaner.webp) | Eine Inhaberin und ein Mitarbeiter planen an einem Jahresplaner einen Zeitraum. |
+| [ratgeber-ki-schulung-besprechungsraum.webp](../public/bilder/ratgeber-ki-schulung-besprechungsraum.webp) | Drei Beschäftigte besprechen an einem Wandbildschirm das Ergebnis eines KI-Werkzeugs. |
+| [ratgeber-umschulung-weiterbildung-zeitstrahl.webp](../public/bilder/ratgeber-umschulung-weiterbildung-zeitstrahl.webp) | Ein Mann zeichnet einen kurzen und einen langen Zeitstrahl auf ein Blatt. |
+| [ratgeber-vollzeit-teilzeit-tagesplaene-uhr.webp](../public/bilder/ratgeber-vollzeit-teilzeit-tagesplaene-uhr.webp) | Eine Frau vergleicht einen ganztägig und einen halbtags gefüllten Tagesplan. |
+| [ratgeber-virtuelles-klassenzimmer-gruppenansicht.webp](../public/bilder/ratgeber-virtuelles-klassenzimmer-gruppenansicht.webp) | Eine Teilnehmerin verfolgt am Monitor den Unterricht mit Folie und Videokacheln der Gruppe. |
+| [ratgeber-wiedereinstieg-lernen-esstisch-familie.webp](../public/bilder/ratgeber-wiedereinstieg-lernen-esstisch-familie.webp) | Eine Frau lernt am Esstisch am Laptop, im Hintergrund hängen Kinderzeichnungen. |
+| [ratgeber-weiterbildung-ab-50-online-kurs.webp](../public/bilder/ratgeber-weiterbildung-ab-50-online-kurs.webp) | Ein Mann Mitte fünfzig nimmt am Laptop an einem Kurs teil und macht Notizen. |
+| [ratgeber-buchhaltung-lernen-t-konten.webp](../public/bilder/ratgeber-buchhaltung-lernen-t-konten.webp) | Eine Frau übt mit gezeichneten T-Konten und einem Lehrbuch das Buchen. |
+| [ratgeber-quereinstieg-it-rechner-aufbauen.webp](../public/bilder/ratgeber-quereinstieg-it-rechner-aufbauen.webp) | Ein Mann setzt ein Bauteil in einen geöffneten Rechner ein. |
+| [ratgeber-projektmanagement-balkenplan-aufgabentafel.webp](../public/bilder/ratgeber-projektmanagement-balkenplan-aufgabentafel.webp) | Ein Projektleiter versetzt eine Karte an einer Aufgabentafel, daneben zeigt ein Monitor einen Balkenplan. |
+| [ratgeber-qualitaetsmanagement-audit-gespraech.webp](../public/bilder/ratgeber-qualitaetsmanagement-audit-gespraech.webp) | Eine Auditorin lässt sich von einem Mitarbeiter einen Ablauf im Ordner zeigen. |
+| [ratgeber-cad-zeichnung-modell-zwei-monitore.webp](../public/bilder/ratgeber-cad-zeichnung-modell-zwei-monitore.webp) | Ein Konstrukteur arbeitet an zwei Monitoren mit Zeichnung und 3D-Modell desselben Teils. |
+| [ratgeber-deutsch-beruf-email-woerterbuch.webp](../public/bilder/ratgeber-deutsch-beruf-email-woerterbuch.webp) | Eine Frau schreibt am Laptop eine Nachricht und schlägt im Wörterbuch nach. |
