@@ -1,11 +1,12 @@
 // =============================================================
 // app/sitemap.ts — liefert /sitemap.xml
-// Enthält die festen Seiten, alle Fachbereich-Seiten und alle Kursseiten aus dem Katalog.
+// Enthält die festen Seiten, die Ratgeberartikel mit ihrem Änderungsdatum, alle Fachbereich-Seiten,
+// die Kursketten und alle Kursseiten aus dem Katalog.
 // =============================================================
 import type { MetadataRoute } from "next";
 import { fachbereiche, kursPfad, ladeKatalog } from "@/lib/katalog";
 import { kettenPfad, ladeKetten } from "@/lib/ketten";
-import { RATGEBER, RATGEBER_STAND, ratgeberPfad } from "@/lib/ratgeber";
+import { RATGEBER, ratgeberDatum, ratgeberPfad, ratgeberZuletzt } from "@/lib/ratgeber";
 import { BASE, bereichPfad } from "@/lib/site";
 
 // Stündlich neu erzeugen, damit neue Kurse zeitnah erscheinen.
@@ -35,13 +36,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   return [
     ...fest.map(({ path, priority, changeFrequency }) => ({
       url: `${BASE}${path}`,
-      lastModified: jetzt,
+      // Die Ratgeber-Übersicht ändert sich nur mit einem neuen oder geänderten Artikel.
+      lastModified: path === "/ratgeber" ? new Date(ratgeberZuletzt()) : jetzt,
       changeFrequency,
       priority,
     })),
     ...RATGEBER.map((a) => ({
       url: `${BASE}${ratgeberPfad(a.slug)}`,
-      lastModified: new Date(RATGEBER_STAND),
+      lastModified: new Date(ratgeberDatum(a).aktualisiert),
       changeFrequency: "monthly" as const,
       priority: 0.8,
     })),

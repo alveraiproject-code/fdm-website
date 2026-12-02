@@ -3,13 +3,23 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, BookOpen } from "lucide-react";
 import BeratungCta from "@/components/BeratungCta";
-import { RATGEBER, ratgeberPfad } from "@/lib/ratgeber";
+import { RATGEBER, ratgeberPfad, ratgeberRubriken, ratgeberZuletzt } from "@/lib/ratgeber";
 import { breadcrumb } from "@/lib/schema";
 import { BASE, ldJson } from "@/lib/site";
 
-const titel = "Ratgeber: Bildungsgutschein und geförderte Weiterbildung";
+const titel = "Ratgeber: Bildungsgutschein, Förderung und Weiterbildung";
 const text =
-  "Verständliche Antworten rund um die geförderte Weiterbildung: Bildungsgutschein beantragen, Gespräch bei der Agentur für Arbeit, Ablehnung, Arbeitslosengeld und Online-Unterricht.";
+  "Verständliche Antworten zur geförderten Weiterbildung: Bildungsgutschein und AVGS, Qualifizierungschancengesetz, Fristen nach einer Kündigung, Wiedereinstieg und die Wahl des passenden Kurses.";
+
+const anker = (name: string) =>
+  name
+    .toLowerCase()
+    .replace(/ä/g, "ae")
+    .replace(/ö/g, "oe")
+    .replace(/ü/g, "ue")
+    .replace(/ß/g, "ss")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
 
 export const metadata: Metadata = {
   title: titel,
@@ -21,6 +31,7 @@ export const metadata: Metadata = {
 
 // Übersicht der Ratgeberartikel.
 export default function RatgeberSeite() {
+  const rubriken = ratgeberRubriken();
   return (
     <>
       <script
@@ -39,10 +50,30 @@ export default function RatgeberSeite() {
         dangerouslySetInnerHTML={{
           __html: ldJson({
             "@context": "https://schema.org",
+            "@type": "CollectionPage",
+            "@id": `${BASE}/ratgeber#seite`,
+            name: titel,
+            description: text,
+            url: `${BASE}/ratgeber`,
+            inLanguage: "de-DE",
+            dateModified: ratgeberZuletzt(),
+            isPartOf: { "@id": `${BASE}/#website` },
+            publisher: { "@id": `${BASE}/#organization` },
+            mainEntity: { "@id": `${BASE}/ratgeber#liste` },
+          }),
+        }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: ldJson({
+            "@context": "https://schema.org",
             "@type": "ItemList",
+            "@id": `${BASE}/ratgeber#liste`,
             name: titel,
             url: `${BASE}/ratgeber`,
-            itemListElement: RATGEBER.map((a, i) => ({
+            numberOfItems: RATGEBER.length,
+            itemListElement: rubriken.flatMap((r) => r.artikel).map((a, i) => ({
               "@type": "ListItem",
               position: i + 1,
               name: a.titel,
@@ -63,31 +94,53 @@ export default function RatgeberSeite() {
           </div>
           <h1 className="text-4xl font-bold md:text-5xl">Gut informiert zur geförderten Weiterbildung</h1>
           <p className="mt-4 max-w-2xl text-lg" style={{ color: "#cbd5e1" }}>
-            Wie bekomme ich einen Bildungsgutschein? Was sage ich bei der Agentur für Arbeit? Was passiert mit meinem
-            Arbeitslosengeld? Hier finden Sie verständliche Antworten.
+            Wie bekomme ich einen Bildungsgutschein? Was sage ich bei der Agentur für Arbeit? Wie fördert die Agentur
+            die Weiterbildung von Beschäftigten? Hier finden Sie {RATGEBER.length} Beiträge mit verständlichen Antworten.
           </p>
         </div>
       </section>
 
       <section className="py-14">
         <div className="mx-auto max-w-4xl px-6">
-          <ul className="grid gap-5 md:grid-cols-2">
-            {RATGEBER.map((a) => (
-              <li key={a.slug} className="min-w-0">
-                <Link
-                  href={ratgeberPfad(a.slug)}
-                  className="card-hover flex h-full flex-col rounded-2xl border border-slate-200 bg-white p-6"
-                >
-                  <Themenbild thema={a.slug} dekorativ klasse="mb-4 aspect-[2/1]" sizes="(min-width: 768px) 410px, 90vw" />
-                  <h2 className="text-lg font-bold leading-snug text-slate-900">{a.titel}</h2>
-                  <p className="mt-2 text-sm leading-relaxed text-slate-600">{a.beschreibung}</p>
-                  <span className="mt-auto inline-flex items-center gap-1 pt-4 text-sm font-semibold text-[#2c3892]">
-                    Weiterlesen <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ul>
+          <nav aria-label="Themen im Ratgeber" className="mb-10 rounded-2xl border border-slate-200 bg-white p-5">
+            <h2 className="text-sm font-semibold text-slate-900">Themen im Ratgeber</h2>
+            <ul className="mt-2 flex flex-wrap gap-2 text-sm">
+              {rubriken.map((r) => (
+                <li key={r.name}>
+                  <a
+                    href={`#${anker(r.name)}`}
+                    className="inline-flex min-h-11 items-center rounded-full border border-slate-200 px-4 font-medium text-[#2c3892] hover:bg-blue-50"
+                  >
+                    {r.name} ({r.artikel.length})
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          {rubriken.map((r) => (
+            <section key={r.name} id={anker(r.name)} className="mb-14 scroll-mt-24 last:mb-0">
+              <h2 className="text-2xl font-bold text-slate-900">{r.name}</h2>
+              {r.text && <p className="mt-2 text-slate-600">{r.text}</p>}
+              <ul className="mt-6 grid gap-5 md:grid-cols-2">
+                {r.artikel.map((a) => (
+                  <li key={a.slug} className="min-w-0">
+                    <Link
+                      href={ratgeberPfad(a.slug)}
+                      className="card-hover flex h-full flex-col rounded-2xl border border-slate-200 bg-white p-6"
+                    >
+                      <Themenbild thema={a.slug} dekorativ klasse="mb-4 aspect-[2/1]" sizes="(min-width: 768px) 410px, 90vw" />
+                      <h3 className="text-lg font-bold leading-snug text-slate-900">{a.titel}</h3>
+                      <p className="mt-2 text-sm leading-relaxed text-slate-600">{a.beschreibung}</p>
+                      <span className="mt-auto inline-flex items-center gap-1 pt-4 text-sm font-semibold text-[#2c3892]">
+                        Weiterlesen <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                      </span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ))}
         </div>
       </section>
 

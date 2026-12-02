@@ -23,8 +23,8 @@ export const metadata = buildMetadata("qcg");
 
 const subsidies = [
   {
-    size: "Kleinstunternehmen",
-    employees: "Weniger als 10 Mitarbeiter",
+    size: "Kleine Betriebe",
+    employees: "Weniger als 50 Beschäftigte",
     rate: "bis zu 100 %",
     rateNum: 100,
     highlight: true,
@@ -33,8 +33,8 @@ const subsidies = [
     border: "#bbf7d0",
   },
   {
-    size: "Kleine Unternehmen",
-    employees: "10 – 249 Mitarbeiter",
+    size: "Mittlere Betriebe",
+    employees: "50 bis 499 Beschäftigte",
     rate: "bis zu 50 %",
     rateNum: 50,
     highlight: false,
@@ -43,8 +43,8 @@ const subsidies = [
     border: "#bfdbfe",
   },
   {
-    size: "Große Unternehmen",
-    employees: "Ab 250 Mitarbeiter",
+    size: "Große Betriebe",
+    employees: "Ab 500 Beschäftigte",
     rate: "bis zu 25 %",
     rateNum: 25,
     highlight: false,
@@ -58,7 +58,7 @@ const employerBenefits = [
   {
     icon: BadgePercent,
     title: "Staatliche Kostenbeteiligung",
-    desc: "Die Agentur für Arbeit übernimmt je nach Unternehmensgröße bis zu 100 % der Weiterbildungskosten Ihrer Mitarbeitenden.",
+    desc: "Die Agentur für Arbeit kann je nach Betriebsgröße bis zu 100 % der Lehrgangskosten Ihrer Mitarbeitenden übernehmen.",
   },
   {
     icon: TrendingUp,
@@ -145,7 +145,7 @@ const faqJsonLd = {
       name: "Wie viel Förderung erhalten Arbeitgeber beim QCG?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Die Förderhöhe richtet sich nach der Unternehmensgröße: Kleinstunternehmen (< 10 Mitarbeiter) erhalten bis zu 100 %, kleine Unternehmen (10–249 Mitarbeiter) bis zu 50 % und große Unternehmen (ab 250 Mitarbeiter) bis zu 25 % der Weiterbildungskosten.",
+        text: "Die Förderung richtet sich nach der Betriebsgröße (§ 82 SGB III): In Betrieben mit weniger als 50 Beschäftigten können die Lehrgangskosten vollständig übernommen werden, bei 50 bis 499 Beschäftigten bis zu 50 % und ab 500 Beschäftigten bis zu 25 %. Dazu kann ein Zuschuss zum Arbeitsentgelt von 75 %, 50 % oder 25 % kommen. Über die Förderung entscheidet die Agentur für Arbeit.",
       },
     },
     {
@@ -264,7 +264,7 @@ export default function QcgPage() {
         <div className="max-w-7xl mx-auto px-6 mt-14 relative">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
             {[
-              { value: "bis 100 %", label: "Kostenerstattung für Kleinstunternehmen" },
+              { value: "bis 100 %", label: "der Lehrgangskosten in Betrieben unter 50 Beschäftigten" },
               { value: "§82 SGB III", label: "Rechtsgrundlage" },
               { value: "AZAV", label: "FDM GmbH zertifiziert" },
               { value: "sofort", label: "Laufender Einstieg möglich" },
@@ -359,8 +359,8 @@ export default function QcgPage() {
               Wie viel Förderung erhalten Arbeitgeber?
             </h2>
             <p className="text-slate-600 max-w-2xl mx-auto">
-              Die Höhe der Förderung richtet sich nach der Unternehmensgröße.
-              Kleinstunternehmen können die gesamten Weiterbildungskosten erstattet bekommen.
+              Der Zuschuss zu den Lehrgangskosten richtet sich nach der Betriebsgröße (§ 82 SGB III).
+              In Betrieben mit weniger als 50 Beschäftigten können die Lehrgangskosten vollständig übernommen werden.
             </p>
           </div>
           <div className="grid md:grid-cols-3 gap-6 max-w-4xl mx-auto mb-8">
@@ -403,10 +403,14 @@ export default function QcgPage() {
             <div className="flex items-start gap-2.5">
               <Info size={16} style={{ color: "#b45309", marginTop: 1 }} className="flex-shrink-0" />
               <p className="text-amber-800 leading-relaxed">
-                <strong>Erhöhte Förderung möglich:</strong> Unternehmen im strukturellen Wandel
-                (z.B. durch Digitalisierung oder KI) sowie Betriebe mit Beschäftigten über 45 Jahren
-                oder mit Schwerbehinderung können höhere Förderquoten erhalten.
-                Sprechen Sie uns an – wir prüfen gemeinsam, welche Sätze für Sie gelten.
+                <strong>Gut zu wissen:</strong> Zusätzlich ist ein Zuschuss zum Arbeitsentgelt von 75 %, 50 % oder
+                25 % möglich, je nach Betriebsgröße. In Betrieben mit weniger als 500 Beschäftigten soll bei
+                Beschäftigten ab 45 Jahren oder mit Schwerbehinderung von einer Beteiligung des Arbeitgebers an den
+                Lehrgangskosten abgesehen werden. Eine Betriebsvereinbarung oder ein Tarifvertrag zur Weiterbildung
+                erhöht die Förderung um fünf Prozentpunkte. Über die Förderung entscheidet die Agentur für Arbeit.{" "}
+                <Link href="/ratgeber/qualifizierungschancengesetz-foerderung-arbeitgeber" className="font-semibold underline">
+                  Die Regeln im Einzelnen
+                </Link>
               </p>
             </div>
           </div>

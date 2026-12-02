@@ -29,7 +29,7 @@ const schritte = [
 const voraussetzungen = [
   "Sie sind arbeitssuchend oder von Arbeitslosigkeit bedroht",
   "Sie beziehen Arbeitslosengeld I (ALG I)",
-  "Sie beziehen Bürgergeld (Jobcenter)",
+  "Sie beziehen Grundsicherungsgeld, früher Bürgergeld (Jobcenter)",
   "Sie sind in einem Bereich tätig, in dem Weiterbildungsbedarf besteht",
 ];
 

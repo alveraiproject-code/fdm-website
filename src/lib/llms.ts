@@ -7,7 +7,7 @@ import { fragen } from "./faq";
 import { dauerText, fachbereiche, kursPfad, ladeKatalog, type Weiterbildung } from "./katalog";
 import { dauerInWorten, kettenPfad, ladeKetten } from "./ketten";
 import { bereichMehr } from "./bereiche";
-import { RATGEBER, ratgeberPfad } from "./ratgeber";
+import { RATGEBER, ratgeberDatum, ratgeberPfad, ratgeberRubriken } from "./ratgeber";
 import { BASE, bereichPfad, bereichText, kennzahlen } from "./site";
 
 const zeile = (k: Weiterbildung) =>
@@ -41,7 +41,7 @@ export async function llmsText(vollstaendig: boolean) {
     z.gesamt > 0
       ? `- Kursangebot: ${z.gesamt} Weiterbildungen, davon ${z.vollzeit} in Vollzeit und ${z.teilzeit} in Teilzeit`
       : "- Kursangebot: Weiterbildungen in Vollzeit und Teilzeit",
-    "- Zielgruppen: Arbeitsuchende und Arbeitslose (Bildungsgutschein), Beschäftigte und Unternehmen (Qualifizierungschancengesetz), Selbstzahler",
+    "- Zielgruppen: Arbeitsuchende und Arbeitslose (Bildungsgutschein nach § 81 SGB III), Beschäftigte und Unternehmen (Qualifizierungschancengesetz, § 82 SGB III), Selbstzahler",
     "- Beratung: kostenlos und unverbindlich, Telefon +49 7161 6275120 (Mo–Fr 9–17 Uhr), E-Mail beratung@fdm-akademie.de",
     `- Förder-Check (drei Fragen, dann Einordnung des Förderwegs): ${BASE}/#foerder-check`,
     `- Beratung online anfragen: ${BASE}/weiterbildung#beratung`,
@@ -60,7 +60,7 @@ export async function llmsText(vollstaendig: boolean) {
     `- [Bildungsgutschein](${BASE}/azav): Voraussetzungen und Weg zum Bildungsgutschein`,
     `- [Qualifizierungschancengesetz](${BASE}/qcg): Förderung für Beschäftigte und Arbeitgeber`,
     `- [Häufige Fragen](${BASE}/faq): Antworten zu Ablauf, Förderung, Kosten und Teilnahme`,
-    `- [Ratgeber](${BASE}/ratgeber): Artikel zu Bildungsgutschein, Gespräch bei der Agentur für Arbeit, Ablehnung, Arbeitslosengeld, Online-Unterricht, Vollzeit oder Teilzeit, Quereinstieg in Buchhaltung und IT sowie Künstlicher Intelligenz im Büro`,
+    `- [Ratgeber](${BASE}/ratgeber): ${RATGEBER.length} Artikel zu Bildungsgutschein und AVGS, Gespräch bei der Agentur für Arbeit, Ablehnung, Kündigung und Meldefristen, Arbeitslosengeld, Fördermöglichkeiten, Qualifizierungschancengesetz, Wiedereinstieg, Weiterbildung ab 50, Online-Unterricht, Vollzeit oder Teilzeit sowie zu Buchhaltung, IT, Projektmanagement, Qualitätsmanagement, CAD, berufsbezogenem Deutsch und Künstlicher Intelligenz im Büro`,
     `- [Online-Kurse für Selbstzahler](${BASE}/kurse): KI-Kurse auf alvatar.de`,
     `- [Über die FDM GmbH](${BASE}/ueber-uns): Unternehmen, Zulassung, Geschäftsführung`,
     `- [Kontakt](${BASE}/kontakt)`,
@@ -99,10 +99,15 @@ export async function llmsText(vollstaendig: boolean) {
   }
 
   teile.push("## Ratgeber", "");
-  for (const a of RATGEBER) {
-    teile.push(`- [${a.titel}](${BASE}${ratgeberPfad(a.slug)}): ${vollstaendig ? a.kurz : a.beschreibung}`);
+  for (const r of ratgeberRubriken()) {
+    teile.push(`### ${r.name}`, "");
+    for (const a of r.artikel) {
+      teile.push(
+        `- [${a.titel}](${BASE}${ratgeberPfad(a.slug)}) (Stand ${ratgeberDatum(a).aktualisiert}): ${vollstaendig ? a.kurz : a.beschreibung}`,
+      );
+    }
+    teile.push("");
   }
-  teile.push("");
 
   teile.push("## Häufige Fragen", "");
   for (const f of faq) teile.push(`### ${f.frage}`, "", f.antwort, "");

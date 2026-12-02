@@ -307,7 +307,18 @@ const artikelMotive: Record<string, string> = {
   "umschulung-oder-weiterbildung": "selbstlernen",
   "quereinstieg-buchhaltung-weiterbildung": "Kaufmännisch",
   "quereinstieg-it-weiterbildung": "IT und EDV",
-  "ki-weiterbildung-fuer-beschaeftigte": "Künstliche Intelligenz"
+  "ki-weiterbildung-fuer-beschaeftigte": "Künstliche Intelligenz",
+  // Beiträge vom Dezember 2026: je Artikel ein Motiv, das noch kein anderer Ratgeber zeigt
+  "qualifizierungschancengesetz-foerderung-arbeitgeber": "arbeitgeber",
+  "avgs-oder-bildungsgutschein": "thema/coaching",
+  "kuendigung-erhalten-weiterbildung": "thema/personal",
+  "wiedereinstieg-nach-elternzeit-weiterbildung": "thema/grundlagen",
+  "weiterbildung-ab-50": "Management und Personal",
+  "projektmanagement-weiterbildung-scrum": "kurs/Management und Personal",
+  "qualitaetsmanagement-weiterbildung": "Qualitätsmanagement",
+  "cad-weiterbildung-autocad-solidworks": "kurs/Technik und CAD",
+  "berufsbezogenes-deutsch-weiterbildung": "thema/deutsch",
+  "weiterbildung-finanzieren-foerdermoeglichkeiten": "thema/office"
 };
 
 // Ein konkretes Kursthema hat Vorrang vor der organisatorischen Fachbereichszuordnung. Die erste passende

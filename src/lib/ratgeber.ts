@@ -4,11 +4,17 @@
 // Grundsatz: allgemein verständlich erklären, keine Förderung zusagen, keine Rechtsberatung.
 // Beträge und Fristen nur nennen, wenn sie gesetzlich feststehen; sonst auf die zuständige Stelle verweisen.
 // =============================================================
+import { RATGEBER_2026_12 } from "./ratgeber-2026-12";
 
 export type RatgeberAbschnitt = { titel: string; absaetze: string[]; punkte?: string[] };
 
 export type RatgeberArtikel = {
   slug: string;
+  // Tag der Veröffentlichung und der letzten inhaltlichen Änderung (JJJJ-MM-TT); ohne Angabe gilt RATGEBER_STAND.
+  veroeffentlicht?: string;
+  aktualisiert?: string;
+  // Suchbegriffe für die strukturierten Daten
+  stichworte?: string[];
   titel: string;
   // Für Suchergebnis und Übersicht
   beschreibung: string;
@@ -20,12 +26,14 @@ export type RatgeberArtikel = {
   links: { name: string; pfad: string }[];
 };
 
+// Stand der ersten zehn Artikel; neuere Artikel tragen ihr eigenes Datum.
 export const RATGEBER_STAND = "2026-11-25";
 export const ratgeberPfad = (slug: string) => `/ratgeber/${slug}`;
 
-export const RATGEBER: RatgeberArtikel[] = [
+const ARTIKEL_2026_11: RatgeberArtikel[] = [
   {
     slug: "bildungsgutschein-beantragen",
+    aktualisiert: "2026-12-02",
     titel: "Bildungsgutschein beantragen: Schritt für Schritt",
     beschreibung:
       "Wie Sie einen Bildungsgutschein bei der Agentur für Arbeit oder beim Jobcenter bekommen: Voraussetzungen, Ablauf, Fristen und was auf dem Gutschein steht.",
@@ -73,7 +81,7 @@ export const RATGEBER: RatgeberArtikel[] = [
       {
         frage: "Wo beantrage ich den Bildungsgutschein?",
         antwort:
-          "Bei Ihrer Vermittlungsfachkraft. Wer Arbeitslosengeld bezieht oder arbeitsuchend gemeldet ist, wendet sich an die Agentur für Arbeit. Wer Bürgergeld bezieht, spricht zuerst mit dem Jobcenter. Einen Termin vereinbaren Sie telefonisch, online oder persönlich.",
+          "Bei Ihrer Vermittlungsfachkraft. Wer Arbeitslosengeld bezieht oder arbeitsuchend gemeldet ist, wendet sich an die Agentur für Arbeit. Wer Grundsicherungsgeld (früher Bürgergeld) bezieht, spricht zuerst mit dem Jobcenter. Einen Termin vereinbaren Sie telefonisch, online oder persönlich.",
       },
       {
         frage: "Wie lange ist ein Bildungsgutschein gültig?",
@@ -94,6 +102,7 @@ export const RATGEBER: RatgeberArtikel[] = [
     links: [
       { name: "Gespräch bei der Agentur für Arbeit vorbereiten", pfad: "/ratgeber/gespraech-arbeitsagentur-weiterbildung" },
       { name: "Bildungsgutschein abgelehnt – was nun?", pfad: "/ratgeber/bildungsgutschein-abgelehnt" },
+      { name: "AVGS oder Bildungsgutschein: Wo liegt der Unterschied?", pfad: "/ratgeber/avgs-oder-bildungsgutschein" },
       { name: "Bildungsgutschein bei der FDM Akademie", pfad: "/azav" },
       { name: "Alle Weiterbildungen", pfad: "/weiterbildung" },
     ],
@@ -236,10 +245,11 @@ export const RATGEBER: RatgeberArtikel[] = [
   },
   {
     slug: "weiterbildung-waehrend-arbeitslosigkeit",
+    aktualisiert: "2026-12-02",
     titel: "Weiterbildung während der Arbeitslosigkeit: Geld, Dauer und Pflichten",
     beschreibung:
-      "Was passiert mit dem Arbeitslosengeld während einer geförderten Weiterbildung, wie lange darf sie dauern und was gilt beim Bürgergeld? Die wichtigsten Regeln im Überblick.",
-    kurz: "Während einer geförderten Weiterbildung erhalten Sie Ihr Arbeitslosengeld oder Bürgergeld weiter. Die Lehrgangskosten werden mit dem Bildungsgutschein übernommen. Der Anspruch auf Arbeitslosengeld wird in dieser Zeit nur zur Hälfte verbraucht, und Sie müssen regelmäßig am Unterricht teilnehmen.",
+      "Was passiert mit dem Arbeitslosengeld während einer geförderten Weiterbildung, wie lange darf sie dauern und was gilt beim Grundsicherungsgeld (früher Bürgergeld)? Die wichtigsten Regeln.",
+    kurz: "Während einer geförderten Weiterbildung erhalten Sie Ihr Arbeitslosengeld oder Grundsicherungsgeld (bis Juni 2026: Bürgergeld) weiter. Die Lehrgangskosten werden mit dem Bildungsgutschein übernommen. Der Anspruch auf Arbeitslosengeld wird in dieser Zeit nur zur Hälfte verbraucht, und Sie müssen regelmäßig am Unterricht teilnehmen.",
     abschnitte: [
       {
         titel: "Arbeitslosengeld läuft weiter",
@@ -248,9 +258,9 @@ export const RATGEBER: RatgeberArtikel[] = [
         ],
       },
       {
-        titel: "Weiterbildung mit Bürgergeld",
+        titel: "Weiterbildung mit Grundsicherungsgeld (früher Bürgergeld)",
         absaetze: [
-          "Auch wer Bürgergeld bezieht, kann eine Weiterbildung gefördert bekommen; der Lebensunterhalt wird in dieser Zeit weiter über das Jobcenter gesichert. Erste Anlaufstelle bleibt Ihre Ansprechperson im Jobcenter. Sie klärt mit Ihnen das Vorhaben und stellt die Verbindung zur Agentur für Arbeit her, die für die Förderung der beruflichen Weiterbildung zuständig ist.",
+          "Seit dem 1. Juli 2026 heißt das Bürgergeld Grundsicherungsgeld. Auch wer diese Leistung bezieht, kann eine Weiterbildung gefördert bekommen; der Lebensunterhalt wird in dieser Zeit weiter über das Jobcenter gesichert. Erste Anlaufstelle bleibt Ihre Ansprechperson im Jobcenter. Sie klärt mit Ihnen das Vorhaben und stellt die Verbindung zur Agentur für Arbeit her, die für die Förderung der beruflichen Weiterbildung zuständig ist.",
         ],
       },
       {
@@ -696,10 +706,144 @@ export const RATGEBER: RatgeberArtikel[] = [
     ],
     links: [
       { name: "Fachbereich Künstliche Intelligenz", pfad: "/weiterbildung/fachbereich/kuenstliche-intelligenz" },
-      { name: "Qualifizierungschancengesetz", pfad: "/qcg" },
+      { name: "Qualifizierungschancengesetz: Förderung für Beschäftigte", pfad: "/ratgeber/qualifizierungschancengesetz-foerderung-arbeitgeber" },
+      { name: "Qualifizierungschancengesetz bei der FDM Akademie", pfad: "/qcg" },
       { name: "Förder-Check für Beschäftigte", pfad: "/qcg#foerder-check" },
     ],
   },
 ];
 
+export const RATGEBER: RatgeberArtikel[] = [...ARTIKEL_2026_11, ...RATGEBER_2026_12];
+
 export const ratgeberArtikel = (slug: string) => RATGEBER.find((a) => a.slug === slug) ?? null;
+
+// Kurze Fassungen für das Suchergebnis: Seitentitel bis etwa 50 Zeichen (dazu kommt „ | FDM Akademie“),
+// Beschreibung bis etwa 155 Zeichen. Überschrift und Kartentext auf der Seite bleiben ausführlich.
+const SUCHERGEBNIS: Record<string, { titel?: string; beschreibung?: string }> = {
+  "gespraech-arbeitsagentur-weiterbildung": { titel: "Weiterbildung bei der Agentur für Arbeit begründen", beschreibung:
+      "Gut vorbereitet ins Gespräch bei der Agentur für Arbeit: welche Unterlagen Sie mitbringen und wie Sie Ihre Weiterbildung überzeugend begründen.",
+  },
+  "weiterbildung-waehrend-arbeitslosigkeit": { titel: "Weiterbildung während der Arbeitslosigkeit", beschreibung:
+      "Arbeitslosengeld und Grundsicherungsgeld während einer geförderten Weiterbildung: was weitergezahlt wird, wie lange sie dauern darf, welche Pflichten gelten.",
+  },
+  "online-weiterbildung-ablauf": { titel: "Online-Weiterbildung im virtuellen Klassenzimmer", beschreibung:
+      "Live-Unterricht von zu Hause: Tagesablauf, Technik, Vollzeit und Teilzeit, Anwesenheit und Abschluss einer geförderten Online-Weiterbildung.",
+  },
+  "vollzeit-oder-teilzeit-weiterbildung": { titel: "Weiterbildung in Vollzeit oder Teilzeit?", beschreibung:
+      "Vollzeit oder Teilzeit: Unterschiede bei Dauer, Tagesablauf und Förderung einer Weiterbildung und welches Zeitmodell zu Ihrer Lage passt.",
+  },
+  "quereinstieg-buchhaltung-weiterbildung": { titel: "Quereinstieg in die Buchhaltung mit Weiterbildung", beschreibung:
+      "Quereinstieg in die Buchhaltung: welche Kenntnisse Arbeitgeber erwarten, welche Rolle DATEV spielt und wie Kurse aufeinander aufbauen.",
+  },
+  "quereinstieg-it-weiterbildung": { titel: "Quereinstieg in die IT: die passende Weiterbildung", beschreibung:
+      "Quereinstieg in die IT ohne Studium: welche Richtungen es gibt, womit Einsteiger beginnen und wie Zertifikate beim Jobeinstieg helfen.",
+  },
+  "ki-weiterbildung-fuer-beschaeftigte": { titel: "KI-Weiterbildung für Beschäftigte und Unternehmen", beschreibung:
+      "KI im Büroalltag: was Beschäftigte lernen sollten, wie eine KI-Weiterbildung aufgebaut ist und wie Arbeitgeber die Förderung für Beschäftigte nutzen.",
+  },
+  "qualifizierungschancengesetz-foerderung-arbeitgeber": { titel: "Qualifizierungschancengesetz: Förderung erklärt", beschreibung:
+      "Förderung nach § 82 SGB III: Voraussetzungen, Zuschüsse zu Lehrgangskosten und Arbeitsentgelt nach Betriebsgröße und der Ablauf des Antrags.",
+  },
+  "avgs-oder-bildungsgutschein": { titel: "AVGS oder Bildungsgutschein: der Unterschied", beschreibung:
+      "AVGS und Bildungsgutschein im Vergleich: Zweck, Dauer, Inhalte und für welches Vorhaben welcher Gutschein der richtige ist.",
+  },
+  "kuendigung-erhalten-weiterbildung": { titel: "Kündigung erhalten: Fristen und Weiterbildung", beschreibung:
+      "Nach der Kündigung oder vor Vertragsende: Fristen für die Meldung bei der Agentur für Arbeit und wie Sie früh eine Weiterbildung ansprechen.",
+  },
+  "wiedereinstieg-nach-elternzeit-weiterbildung": { titel: "Wiedereinstieg nach Elternzeit: Weiterbildung", beschreibung:
+      "Zurück in den Beruf nach Familien- oder Pflegezeit: wer als berufsrückkehrend gilt, welche Förderung möglich ist und wie Teilzeit-Weiterbildung gelingt.",
+  },
+  "weiterbildung-ab-50": { titel: "Weiterbildung ab 50: Förderung und passende Kurse", beschreibung:
+      "Weiterbildung mit 50 plus: keine Altersgrenze beim Bildungsgutschein, besondere Regeln für Beschäftigte ab 45 und Kurse, die an Erfahrung anschließen.",
+  },
+  "projektmanagement-weiterbildung-scrum": { titel: "Projektmanagement-Weiterbildung: klassisch oder Scrum?", beschreibung:
+      "Projektmanagement lernen: klassisches und agiles Vorgehen, die Rollen in Scrum, für wen sich welche Weiterbildung eignet und wie die Kurse aufbauen.",
+  },
+  "qualitaetsmanagement-weiterbildung": { titel: "Weiterbildung Qualitätsmanagement: QMB und Auditor", beschreibung:
+      "Qualitätsmanagement als Zusatzqualifikation: Qualitätsfachkraft, QMB, Qualitätsmanager und Auditor und wie die Weiterbildungen aufeinander aufbauen.",
+  },
+  "cad-weiterbildung-autocad-solidworks": { titel: "CAD-Weiterbildung: AutoCAD, SolidWorks und mehr", beschreibung:
+      "Welches CAD-Programm für welchen Beruf: AutoCAD, Inventor und SolidWorks im Maschinenbau, ArchiCAD und Allplan am Bau. Vorkenntnisse und Kursaufbau.",
+  },
+  "berufsbezogenes-deutsch-weiterbildung": { titel: "Deutsch für den Beruf: Kurse von B1 bis C1", beschreibung:
+      "Berufsbezogenes Deutsch von B1 bis C1: Niveaustufen, Kurse für kaufmännische Berufe und Pflege und wie Sie den passenden Einstieg finden.",
+  },
+  "weiterbildung-finanzieren-foerdermoeglichkeiten": { titel: "Weiterbildung finanzieren: Förderungen im Überblick", beschreibung:
+      "Wer bezahlt eine Weiterbildung? Bildungsgutschein, Qualifizierungschancengesetz, Aufstiegs-BAföG, Länderprogramme und Steuer im Überblick.",
+  },
+};
+
+export const ratgeberSeo = (a: RatgeberArtikel) => ({
+  titel: SUCHERGEBNIS[a.slug]?.titel ?? a.titel,
+  beschreibung: SUCHERGEBNIS[a.slug]?.beschreibung ?? a.beschreibung,
+});
+
+// Veröffentlichung und letzte Änderung eines Artikels
+export const ratgeberDatum = (a: RatgeberArtikel) => {
+  const veroeffentlicht = a.veroeffentlicht ?? RATGEBER_STAND;
+  return { veroeffentlicht, aktualisiert: a.aktualisiert ?? veroeffentlicht };
+};
+
+// Jüngste Änderung über alle Artikel, für die Übersicht und die Sitemap
+export const ratgeberZuletzt = () =>
+  RATGEBER.map((a) => ratgeberDatum(a).aktualisiert).sort().at(-1) ?? RATGEBER_STAND;
+
+// Rubriken der Übersicht. Jeder Artikel steht in genau einer Rubrik; die Reihenfolge der Slugs ist die Reihenfolge
+// auf der Seite. Ein Artikel ohne Rubrik erscheint unter „Weitere Themen“, damit nichts verloren geht.
+const RUBRIKEN: { name: string; text: string; slugs: string[] }[] = [
+  {
+    name: "Bildungsgutschein und Agentur für Arbeit",
+    text: "Vom ersten Gespräch bis zum Gutschein: Voraussetzungen, Fristen und was bei einer Ablehnung hilft.",
+    slugs: [
+      "bildungsgutschein-beantragen",
+      "gespraech-arbeitsagentur-weiterbildung",
+      "bildungsgutschein-abgelehnt",
+      "avgs-oder-bildungsgutschein",
+      "weiterbildung-waehrend-arbeitslosigkeit",
+      "kuendigung-erhalten-weiterbildung",
+      "weiterbildung-finanzieren-foerdermoeglichkeiten",
+    ],
+  },
+  {
+    name: "Förderung für Beschäftigte und Unternehmen",
+    text: "Weiterbildung im laufenden Arbeitsverhältnis nach dem Qualifizierungschancengesetz.",
+    slugs: ["qualifizierungschancengesetz-foerderung-arbeitgeber", "ki-weiterbildung-fuer-beschaeftigte"],
+  },
+  {
+    name: "Die passende Weiterbildung finden",
+    text: "Entscheidungshilfen zu Form, Zeitmodell und Lebenslage.",
+    slugs: [
+      "umschulung-oder-weiterbildung",
+      "vollzeit-oder-teilzeit-weiterbildung",
+      "online-weiterbildung-ablauf",
+      "wiedereinstieg-nach-elternzeit-weiterbildung",
+      "weiterbildung-ab-50",
+    ],
+  },
+  {
+    name: "Berufsfelder und Fachthemen",
+    text: "Was Arbeitgeber erwarten und wie die Kurse eines Fachgebiets aufeinander aufbauen.",
+    slugs: [
+      "quereinstieg-buchhaltung-weiterbildung",
+      "quereinstieg-it-weiterbildung",
+      "projektmanagement-weiterbildung-scrum",
+      "qualitaetsmanagement-weiterbildung",
+      "cad-weiterbildung-autocad-solidworks",
+      "berufsbezogenes-deutsch-weiterbildung",
+    ],
+  },
+];
+
+export const ratgeberRubriken = () => {
+  const gruppen = RUBRIKEN.map((r) => ({
+    name: r.name,
+    text: r.text,
+    artikel: r.slugs.map((s) => ratgeberArtikel(s)).filter((a): a is RatgeberArtikel => a !== null),
+  }));
+  const zugeordnet = new Set(RUBRIKEN.flatMap((r) => r.slugs));
+  const rest = RATGEBER.filter((a) => !zugeordnet.has(a.slug));
+  if (rest.length > 0) gruppen.push({ name: "Weitere Themen", text: "", artikel: rest });
+  return gruppen.filter((g) => g.artikel.length > 0);
+};
+
+export const ratgeberRubrik = (slug: string) => RUBRIKEN.find((r) => r.slugs.includes(slug))?.name ?? null;

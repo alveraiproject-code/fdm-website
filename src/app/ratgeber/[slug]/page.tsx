@@ -7,7 +7,15 @@ import { ArrowRight, ChevronRight, Lightbulb } from "lucide-react";
 import AnfrageFormular from "@/components/AnfrageFormular";
 import BeratungSprung from "@/components/BeratungSprung";
 import { faqSeite } from "@/lib/faq";
-import { RATGEBER, RATGEBER_STAND, ratgeberArtikel, ratgeberPfad } from "@/lib/ratgeber";
+import {
+  RATGEBER,
+  ratgeberArtikel,
+  ratgeberDatum,
+  ratgeberPfad,
+  ratgeberRubrik,
+  ratgeberRubriken,
+  ratgeberSeo,
+} from "@/lib/ratgeber";
 import { breadcrumb } from "@/lib/schema";
 import { BASE, ldJson } from "@/lib/site";
 
@@ -20,12 +28,23 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const artikel = ratgeberArtikel((await params).slug);
   if (!artikel) return { title: "Ratgeber nicht gefunden", robots: { index: false, follow: true } };
   const url = `${BASE}${ratgeberPfad(artikel.slug)}`;
+  const seo = ratgeberSeo(artikel);
   return {
-    title: artikel.titel,
-    description: artikel.beschreibung,
+    title: seo.titel,
+    description: seo.beschreibung,
     alternates: { canonical: url },
-    openGraph: { title: artikel.titel, description: artikel.beschreibung, url, type: "article" },
-    twitter: { title: artikel.titel, description: artikel.beschreibung },
+    keywords: artikel.stichworte,
+    openGraph: {
+      title: artikel.titel,
+      description: seo.beschreibung,
+      url,
+      type: "article",
+      publishedTime: ratgeberDatum(artikel).veroeffentlicht,
+      modifiedTime: ratgeberDatum(artikel).aktualisiert,
+      section: ratgeberRubrik(artikel.slug) ?? undefined,
+      tags: artikel.stichworte,
+    },
+    twitter: { title: artikel.titel, description: seo.beschreibung },
   };
 }
 
@@ -49,10 +68,22 @@ export default async function RatgeberArtikelSeite({ params }: Props) {
     { name: "Ratgeber", pfad: "/ratgeber" },
     { name: artikel.titel, pfad: ratgeberPfad(artikel.slug) },
   ];
-  const stand = new Date(RATGEBER_STAND).toLocaleDateString("de-DE", { month: "long", year: "numeric" });
-  const weitere = RATGEBER.filter(
-    (a) => a.slug !== artikel.slug && !artikel.links.some((l) => l.pfad === ratgeberPfad(a.slug)),
-  );
+  const datum = ratgeberDatum(artikel);
+  const stand = new Date(datum.aktualisiert).toLocaleDateString("de-DE", { month: "long", year: "numeric" });
+  const rubrik = ratgeberRubrik(artikel.slug);
+  // Weitere Artikel: zuerst die der eigenen Rubrik, dann die übrigen; höchstens vier, damit die Liste kurz bleibt.
+  const gleicheRubrik = ratgeberRubriken().find((r) => r.name === rubrik)?.artikel ?? [];
+  const weitere = [...gleicheRubrik, ...RATGEBER]
+    .filter((a, i, alle) => alle.findIndex((b) => b.slug === a.slug) === i)
+    .filter((a) => a.slug !== artikel.slug && !artikel.links.some((l) => l.pfad === ratgeberPfad(a.slug)))
+    .slice(0, 4);
+  const woerter = [
+    artikel.kurz,
+    ...artikel.abschnitte.flatMap((a) => [a.titel, ...a.absaetze, ...(a.punkte ?? [])]),
+    ...artikel.fragen.flatMap((f) => [f.frage, f.antwort]),
+  ]
+    .join(" ")
+    .split(/\s+/).length;
 
   return (
     <>
@@ -71,10 +102,16 @@ export default async function RatgeberArtikelSeite({ params }: Props) {
             url,
             mainEntityOfPage: url,
             inLanguage: "de-DE",
-            datePublished: RATGEBER_STAND,
-            dateModified: RATGEBER_STAND,
+            datePublished: datum.veroeffentlicht,
+            dateModified: datum.aktualisiert,
+            wordCount: woerter,
+            ...(rubrik ? { articleSection: rubrik } : {}),
+            ...(artikel.stichworte ? { keywords: artikel.stichworte.join(", ") } : {}),
+            isPartOf: { "@id": `${BASE}/#website` },
             author: { "@id": `${BASE}/#organization` },
             publisher: { "@id": `${BASE}/#organization` },
+            // Die Kurzantwort und die Fragen eignen sich zum Vorlesen und als Zitat in KI-Antworten.
+            speakable: { "@type": "SpeakableSpecification", cssSelector: ["#kurz-gesagt", "#fragen"] },
           }),
         }}
       />
@@ -100,13 +137,16 @@ export default async function RatgeberArtikelSeite({ params }: Props) {
             </ol>
           </nav>
           <h1 className="text-3xl font-bold leading-tight md:text-4xl">{artikel.titel}</h1>
-          <p className="mt-4 text-sm text-sky-200">Ratgeber der FDM Akademie · Stand: {stand}</p>
+          <p className="mt-4 text-sm text-sky-200">
+            Ratgeber der FDM Akademie{rubrik ? ` · ${rubrik}` : ""} · Stand:{" "}
+            <time dateTime={datum.aktualisiert}>{stand}</time>
+          </p>
         </div>
       </section>
 
       <article className="py-12">
         <div className="mx-auto max-w-4xl px-6">
-          <div className="rounded-2xl border border-blue-200 bg-blue-50 p-6">
+          <div id="kurz-gesagt" className="rounded-2xl border border-blue-200 bg-blue-50 p-6">
             <h2 className="flex items-center gap-2 text-sm font-semibold uppercase tracking-wider text-[#2c3892]">
               <Lightbulb className="h-4 w-4" aria-hidden="true" />
               Kurz gesagt

@@ -19,10 +19,20 @@ import Kennzeichen from "@/components/Kennzeichen";
 import { fachbereiche, ladeKatalog } from "@/lib/katalog";
 import { buildMetadata } from "@/lib/metadata";
 import { faqSeite, fragen } from "@/lib/faq";
-import { RATGEBER, ratgeberPfad } from "@/lib/ratgeber";
+import { ratgeberArtikel, ratgeberPfad, type RatgeberArtikel } from "@/lib/ratgeber";
 import { bereichPfad, kennzahlen, ldJson, TRAEGER } from "@/lib/site";
 
 export const metadata = buildMetadata("home");
+
+// Vier Beiträge für die Startseite: je einer für die häufigsten Ausgangslagen.
+const STARTSEITE_RATGEBER = [
+  "weiterbildung-finanzieren-foerdermoeglichkeiten",
+  "bildungsgutschein-beantragen",
+  "kuendigung-erhalten-weiterbildung",
+  "qualifizierungschancengesetz-foerderung-arbeitgeber",
+]
+  .map((s) => ratgeberArtikel(s))
+  .filter((a): a is RatgeberArtikel => a !== null);
 
 const homepageJsonLd = {
   "@context": "https://schema.org",
@@ -452,7 +462,7 @@ export default async function Home() {
             </Link>
           </div>
           <ul className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {RATGEBER.slice(-4).map((a) => (
+            {STARTSEITE_RATGEBER.map((a) => (
               <li key={a.slug} className="min-w-0">
                 <Link
                   href={ratgeberPfad(a.slug)}
