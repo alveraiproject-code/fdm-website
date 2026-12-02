@@ -133,19 +133,19 @@ const motive: Record<string, Motiv> = {
     "datei": "objektschutz-zutrittskontrolle-empfang",
     "alt": "Eine Mitarbeiterin am Empfang erklärt einem Besucher die Nutzung seiner Zutrittskarte."
   },
-  "bildungsgutschein-beantragen": {
+  "thema/unterlagen": {
     "datei": "bildungsgutschein-antrag-unterlagen-ordnen",
     "alt": "Ein junger Mann sortiert Kursunterlagen für seinen Beratungstermin."
   },
-  "gespraech-arbeitsagentur-weiterbildung": {
+  "thema/gespraech": {
     "datei": "weiterbildungsberatung-gespraech-vorbereiten",
     "alt": "Eine Frau übt mit einem Gesprächspartner, ihr Weiterbildungsziel zu erklären."
   },
-  "vollzeit-oder-teilzeit-weiterbildung": {
+  "thema/lernplan": {
     "datei": "weiterbildung-wochenplan-lernzeiten",
     "alt": "Ein Lernender plant seine Lernzeiten mit farbigen Blöcken in einem Wochenplan."
   },
-  "online-weiterbildung-ablauf": {
+  "thema/rueckfrage": {
     "datei": "online-unterricht-rueckfrage-uebung",
     "alt": "Eine Teilnehmerin stellt im Online-Unterricht eine Frage zu ihrer Übung."
   },
@@ -301,24 +301,89 @@ const motive: Record<string, Motiv> = {
   }
 };
 
-const artikelMotive: Record<string, string> = {
-  "bildungsgutschein-abgelehnt": "gutschein",
-  "weiterbildung-waehrend-arbeitslosigkeit": "unterricht",
-  "umschulung-oder-weiterbildung": "selbstlernen",
-  "quereinstieg-buchhaltung-weiterbildung": "Kaufmännisch",
-  "quereinstieg-it-weiterbildung": "IT und EDV",
-  "ki-weiterbildung-fuer-beschaeftigte": "Künstliche Intelligenz",
-  // Beiträge vom Dezember 2026: je Artikel ein Motiv, das noch kein anderer Ratgeber zeigt
-  "qualifizierungschancengesetz-foerderung-arbeitgeber": "arbeitgeber",
-  "avgs-oder-bildungsgutschein": "thema/coaching",
-  "kuendigung-erhalten-weiterbildung": "thema/personal",
-  "wiedereinstieg-nach-elternzeit-weiterbildung": "thema/grundlagen",
-  "weiterbildung-ab-50": "Management und Personal",
-  "projektmanagement-weiterbildung-scrum": "kurs/Management und Personal",
-  "qualitaetsmanagement-weiterbildung": "Qualitätsmanagement",
-  "cad-weiterbildung-autocad-solidworks": "kurs/Technik und CAD",
-  "berufsbezogenes-deutsch-weiterbildung": "thema/deutsch",
-  "weiterbildung-finanzieren-foerdermoeglichkeiten": "thema/office"
+// Ratgeber (Serie 5, Dezember 2026): Jeder Artikel hat ein eigenes Motiv, das sonst nirgends auf der Website steht.
+// Neue Artikel hier mit ihrem Slug eintragen; ohne Eintrag erscheint das allgemeine Unterrichtsbild.
+const artikelMotive: Record<string, Motiv> = {
+  "bildungsgutschein-beantragen": {
+    "datei": "ratgeber-bildungsgutschein-checkliste-abhaken",
+    "alt": "Eine Frau hakt auf einem Klemmbrett die Schritte einer Checkliste ab."
+  },
+  "gespraech-arbeitsagentur-weiterbildung": {
+    "datei": "ratgeber-beratungsgespraech-stellenanzeigen-zeigen",
+    "alt": "Ein Mann zeigt einer Beraterin markierte Stellenanzeigen."
+  },
+  "bildungsgutschein-abgelehnt": {
+    "datei": "ratgeber-ablehnung-brief-lesen-notizen",
+    "alt": "Eine Frau liest einen Brief und macht sich dazu Notizen."
+  },
+  "avgs-oder-bildungsgutschein": {
+    "datei": "ratgeber-zwei-gutscheine-mappen-vergleichen",
+    "alt": "Ein Mann vergleicht zwei verschiedenfarbige Mappen."
+  },
+  "weiterbildung-waehrend-arbeitslosigkeit": {
+    "datei": "ratgeber-weiterbildung-zuhause-haushaltsbuch",
+    "alt": "Ein Mann führt am Esstisch ein Haushaltsbuch, daneben steht der Laptop mit dem Kurs."
+  },
+  "kuendigung-erhalten-weiterbildung": {
+    "datei": "ratgeber-kuendigung-frist-kalender-markieren",
+    "alt": "Eine Frau markiert mit einem Brief in der Hand einen Termin im Wandkalender."
+  },
+  "weiterbildung-finanzieren-foerdermoeglichkeiten": {
+    "datei": "ratgeber-foerderwege-haftnotizen-ordnen",
+    "alt": "Eine Frau ordnet farbige Haftnotizen in vier Gruppen an einer Wand."
+  },
+  "qualifizierungschancengesetz-foerderung-arbeitgeber": {
+    "datei": "ratgeber-betrieb-weiterbildung-jahresplaner",
+    "alt": "Eine Inhaberin und ein Mitarbeiter planen an einem Jahresplaner einen Zeitraum."
+  },
+  "ki-weiterbildung-fuer-beschaeftigte": {
+    "datei": "ratgeber-ki-schulung-besprechungsraum",
+    "alt": "Drei Beschäftigte besprechen an einem Wandbildschirm das Ergebnis eines KI-Werkzeugs."
+  },
+  "umschulung-oder-weiterbildung": {
+    "datei": "ratgeber-umschulung-weiterbildung-zeitstrahl",
+    "alt": "Ein Mann zeichnet einen kurzen und einen langen Zeitstrahl auf ein Blatt."
+  },
+  "vollzeit-oder-teilzeit-weiterbildung": {
+    "datei": "ratgeber-vollzeit-teilzeit-tagesplaene-uhr",
+    "alt": "Eine Frau vergleicht einen ganztägig und einen halbtags gefüllten Tagesplan."
+  },
+  "online-weiterbildung-ablauf": {
+    "datei": "ratgeber-virtuelles-klassenzimmer-gruppenansicht",
+    "alt": "Eine Teilnehmerin verfolgt am Monitor den Unterricht mit Folie und Videokacheln der Gruppe."
+  },
+  "wiedereinstieg-nach-elternzeit-weiterbildung": {
+    "datei": "ratgeber-wiedereinstieg-lernen-esstisch-familie",
+    "alt": "Eine Frau lernt am Esstisch am Laptop, im Hintergrund hängen Kinderzeichnungen."
+  },
+  "weiterbildung-ab-50": {
+    "datei": "ratgeber-weiterbildung-ab-50-online-kurs",
+    "alt": "Ein Mann Mitte fünfzig nimmt am Laptop an einem Kurs teil und macht Notizen."
+  },
+  "quereinstieg-buchhaltung-weiterbildung": {
+    "datei": "ratgeber-buchhaltung-lernen-t-konten",
+    "alt": "Eine Frau übt mit gezeichneten T-Konten und einem Lehrbuch das Buchen."
+  },
+  "quereinstieg-it-weiterbildung": {
+    "datei": "ratgeber-quereinstieg-it-rechner-aufbauen",
+    "alt": "Ein Mann setzt ein Bauteil in einen geöffneten Rechner ein."
+  },
+  "projektmanagement-weiterbildung-scrum": {
+    "datei": "ratgeber-projektmanagement-balkenplan-aufgabentafel",
+    "alt": "Ein Projektleiter versetzt eine Karte an einer Aufgabentafel, daneben zeigt ein Monitor einen Balkenplan."
+  },
+  "qualitaetsmanagement-weiterbildung": {
+    "datei": "ratgeber-qualitaetsmanagement-audit-gespraech",
+    "alt": "Eine Auditorin lässt sich von einem Mitarbeiter einen Ablauf im Ordner zeigen."
+  },
+  "cad-weiterbildung-autocad-solidworks": {
+    "datei": "ratgeber-cad-zeichnung-modell-zwei-monitore",
+    "alt": "Ein Konstrukteur arbeitet an zwei Monitoren mit Zeichnung und 3D-Modell desselben Teils."
+  },
+  "berufsbezogenes-deutsch-weiterbildung": {
+    "datei": "ratgeber-deutsch-beruf-email-woerterbuch",
+    "alt": "Eine Frau schreibt am Laptop eine Nachricht und schlägt im Wörterbuch nach."
+  }
 };
 
 // Ein konkretes Kursthema hat Vorrang vor der organisatorischen Fachbereichszuordnung. Die erste passende
@@ -386,7 +451,7 @@ const kursMotive: ReadonlyArray<[RegExp, string]> = [
   [/fachwirt|betriebswirt|fachkaufmann|meister\/-in|\bbwl\b|business skills/i, "thema/aufstieg"],
   [/rechtsanwalt|wirtschaftsrecht|unternehmerisch|auftragsbearbeitung|kompaktwissen/i, "Kaufmännisch"],
   [/vertrieb|\bsales\b|verkauf|e-commerce/i, "Marketing und Vertrieb"],
-  [/lern- und arbeitstechniken|lernstrategien|digitales lernen|zeitmanagement|selbstmanagement/i, "vollzeit-oder-teilzeit-weiterbildung"],
+  [/lern- und arbeitstechniken|lernstrategien|digitales lernen|zeitmanagement|selbstmanagement/i, "thema/lernplan"],
 ];
 
 export function kursMotiv(titel: string, bereich: string) {
@@ -398,6 +463,6 @@ export function kursMotiv(titel: string, bereich: string) {
 }
 
 export function bildZumThema(thema: string) {
-  const motiv = motive[artikelMotive[thema] ?? thema] ?? motive.unterricht;
+  const motiv = artikelMotive[thema] ?? motive[thema] ?? motive.unterricht;
   return { src: `/bilder/${motiv.datei}.webp`, alt: motiv.alt };
 }
