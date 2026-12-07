@@ -214,8 +214,8 @@ export default function AblaufSeite() {
               Ihr persönlicher Bereich
             </h2>
             <p className="mt-4 text-slate-600">
-              Zu Ihrer Anfrage laden wir Sie per E-Mail in Ihren persönlichen Bereich ein. Er funktioniert am Handy
-              genauso wie am Computer.
+              Auf Wunsch richten wir Ihnen zu Ihrer Anfrage einen persönlichen Bereich ein und laden Sie per E-Mail
+              dazu ein. Er funktioniert am Handy genauso wie am Computer.
             </p>
           </div>
           <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
