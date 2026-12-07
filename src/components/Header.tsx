@@ -8,6 +8,7 @@ import { Menu, X, Phone, Mail, ChevronDown, Award, Building2 } from "lucide-reac
 const mainNavLinks = [
   { href: "/", label: "Startseite" },
   { href: "/weiterbildung", label: "Geförderte Weiterbildung" },
+  { href: "/ablauf", label: "Ablauf" },
   { href: "/ratgeber", label: "Ratgeber" },
   { href: "/ueber-uns", label: "Über uns" },
   { href: "/kontakt", label: "Kontakt" },
@@ -83,7 +84,7 @@ export default function Header() {
           <li>
             <Link
               href="/"
-              className="px-3 xl:px-4 py-2 text-sm font-medium text-slate-700 rounded-lg whitespace-nowrap hover:bg-blue-50 hover:text-[#3f74bc] transition-colors"
+              className="px-2.5 xl:px-4 py-2 text-sm font-medium text-slate-700 rounded-lg whitespace-nowrap hover:bg-blue-50 hover:text-[#3f74bc] transition-colors"
             >
               Startseite
             </Link>
@@ -92,7 +93,7 @@ export default function Header() {
           <li>
             <Link
               href="/weiterbildung"
-              className="px-3 xl:px-4 py-2 text-sm font-medium text-slate-700 rounded-lg whitespace-nowrap hover:bg-blue-50 hover:text-[#3f74bc] transition-colors"
+              className="px-2.5 xl:px-4 py-2 text-sm font-medium text-slate-700 rounded-lg whitespace-nowrap hover:bg-blue-50 hover:text-[#3f74bc] transition-colors"
             >
               Geförderte Weiterbildung
             </Link>
@@ -100,7 +101,7 @@ export default function Header() {
           <li>
             <Link
               href="/kurse"
-              className="px-3 xl:px-4 py-2 text-sm font-medium text-slate-700 rounded-lg whitespace-nowrap hover:bg-blue-50 hover:text-[#3f74bc] transition-colors"
+              className="px-2.5 xl:px-4 py-2 text-sm font-medium text-slate-700 rounded-lg whitespace-nowrap hover:bg-blue-50 hover:text-[#3f74bc] transition-colors"
             >
               Online-Kurse
             </Link>
@@ -109,7 +110,7 @@ export default function Header() {
           {/* Förderung Dropdown */}
           <li className="relative group">
             <button
-              className="flex items-center gap-1 px-3 xl:px-4 py-2 text-sm font-medium text-slate-700 rounded-lg whitespace-nowrap hover:bg-blue-50 hover:text-[#3f74bc] transition-colors"
+              className="flex items-center gap-1 px-2.5 xl:px-4 py-2 text-sm font-medium text-slate-700 rounded-lg whitespace-nowrap hover:bg-blue-50 hover:text-[#3f74bc] transition-colors"
               aria-haspopup="true"
               aria-expanded="false"
               aria-controls="foerderung-dropdown"
@@ -175,7 +176,7 @@ export default function Header() {
             <li key={link.href}>
               <Link
                 href={link.href}
-                className="px-3 xl:px-4 py-2 text-sm font-medium text-slate-700 rounded-lg whitespace-nowrap hover:bg-blue-50 hover:text-[#3f74bc] transition-colors"
+                className="px-2.5 xl:px-4 py-2 text-sm font-medium text-slate-700 rounded-lg whitespace-nowrap hover:bg-blue-50 hover:text-[#3f74bc] transition-colors"
               >
                 {link.label}
               </Link>
