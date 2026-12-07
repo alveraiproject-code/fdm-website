@@ -435,7 +435,7 @@ export default async function Home() {
               ["Trägerzulassung", `AZAV, Zertifikat-Nr. ${TRAEGER.zertifikat}, gültig bis ${TRAEGER.zertifikatBis}`],
               ["Unterricht", "live im virtuellen Klassenzimmer, bundesweit, Vollzeit oder Teilzeit"],
               ["Förderwege", "Bildungsgutschein, Qualifizierungschancengesetz"],
-              ["Beratung", `kostenlos, Telefon ${TRAEGER.telefon}, Montag bis Freitag 9 bis 17 Uhr`],
+              ["Beratung", `kostenlos, Telefon ${TRAEGER.telefon}, Montag bis Freitag 8 bis 17 Uhr`],
             ].map(([name, wert]) => (
               <div key={name} className="flex gap-3 border-b border-slate-100 pb-3">
                 <dt className="w-32 flex-shrink-0 font-semibold text-slate-900">{name}</dt>

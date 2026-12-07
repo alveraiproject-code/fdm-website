@@ -42,7 +42,7 @@ export async function llmsText(vollstaendig: boolean) {
       ? `- Kursangebot: ${z.gesamt} Weiterbildungen, davon ${z.vollzeit} in Vollzeit und ${z.teilzeit} in Teilzeit`
       : "- Kursangebot: Weiterbildungen in Vollzeit und Teilzeit",
     "- Zielgruppen: Arbeitsuchende und Arbeitslose (Bildungsgutschein nach § 81 SGB III), Beschäftigte und Unternehmen (Qualifizierungschancengesetz, § 82 SGB III), Selbstzahler",
-    "- Beratung: kostenlos und unverbindlich, Telefon +49 7161 6275120 (Mo–Fr 9–17 Uhr), E-Mail beratung@fdm-akademie.de",
+    "- Beratung: kostenlos und unverbindlich, Telefon +49 7161 6275120 (Mo–Fr 8–17 Uhr), E-Mail beratung@fdm-akademie.de",
     `- Förder-Check (drei Fragen, dann Einordnung des Förderwegs): ${BASE}/#foerder-check`,
     `- Beratung online anfragen: ${BASE}/weiterbildung#beratung`,
     "- Zweites Angebot der FDM GmbH: alvatar.de, kurze Selbstlernkurse zu Künstlicher Intelligenz für Selbstzahler (nicht nach AZAV zugelassen, kein Bildungsgutschein)",

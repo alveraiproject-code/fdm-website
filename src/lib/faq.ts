@@ -117,7 +117,7 @@ export function fragen(z: { gesamt: number; vollzeit: number; teilzeit: number; 
       rubrik: "Teilnahme",
       frage: "Wie nehme ich Kontakt mit der FDM Akademie auf?",
       antwort:
-        "Am einfachsten über das Beratungsformular auf fdm-group.de/weiterbildung oder telefonisch unter 07161 6275120 (Montag bis Freitag, 9 bis 17 Uhr). Die FDM Akademie meldet sich innerhalb von zwei Werktagen und bespricht mit Ihnen den passenden Kurs, den Ablauf und die Fördermöglichkeiten.",
+        "Am einfachsten über das Beratungsformular auf fdm-group.de/weiterbildung oder telefonisch unter 07161 6275120 (Montag bis Freitag, 8 bis 17 Uhr). Die FDM Akademie meldet sich innerhalb von zwei Werktagen und bespricht mit Ihnen den passenden Kurs, den Ablauf und die Fördermöglichkeiten.",
     },
     {
       rubrik: "Online-Kurse",

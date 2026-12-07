@@ -82,7 +82,7 @@ export default function KontaktPage() {
             style={{ background: "rgba(255,255,255,0.1)", color: "#bae6fd" }}
           >
             <Phone size={14} aria-hidden="true" />
-            Mo – Fr, 09:00 – 17:00 Uhr
+            Mo – Fr, 08:00 – 17:00 Uhr
           </div>
           <h1 className="text-4xl md:text-5xl font-bold mb-4">Kontakt</h1>
           <p className="text-lg max-w-xl" style={{ color: "#cbd5e1" }}>
@@ -205,7 +205,7 @@ export default function KontaktPage() {
                     <div>
                       <p className="text-xs text-slate-500">Erreichbarkeit</p>
                       <p className="font-semibold text-sm">
-                        Mo – Fr: 09:00 – 17:00 Uhr
+                        Mo – Fr: 08:00 – 17:00 Uhr
                       </p>
                     </div>
                   </div>

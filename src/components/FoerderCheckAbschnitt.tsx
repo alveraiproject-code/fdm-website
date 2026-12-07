@@ -58,7 +58,7 @@ export default function FoerderCheckAbschnitt({
                 <a href={`tel:${TRAEGER.telefonLink}`} className="text-[#3f74bc] underline">
                   {TRAEGER.telefon}
                 </a>
-                , Montag bis Freitag 9 bis 17 Uhr
+                , Montag bis Freitag 8 bis 17 Uhr
               </p>
             </div>
           </div>
