@@ -59,6 +59,7 @@ export async function llmsText(vollstaendig: boolean) {
     `- [Kursketten](${BASE}/weiterbildung/kursketten): aufeinander aufbauende Weiterbildungen als durchgehender Lernweg`,
     `- [Bildungsgutschein](${BASE}/azav): Voraussetzungen und Weg zum Bildungsgutschein`,
     `- [Qualifizierungschancengesetz](${BASE}/qcg): Förderung für Beschäftigte und Arbeitgeber`,
+    `- [So läuft es ab](${BASE}/ablauf): der Weg von der Anfrage bis zum Abschluss, mit Beispielansichten aus dem persönlichen Bereich`,
     `- [Häufige Fragen](${BASE}/faq): Antworten zu Ablauf, Förderung, Kosten und Teilnahme`,
     `- [Ratgeber](${BASE}/ratgeber): ${RATGEBER.length} Artikel zu Bildungsgutschein und AVGS, Gespräch bei der Agentur für Arbeit, Ablehnung, Kündigung und Meldefristen, Arbeitslosengeld, Fördermöglichkeiten, Qualifizierungschancengesetz, Wiedereinstieg, Weiterbildung ab 50, Online-Unterricht, Vollzeit oder Teilzeit sowie zu Buchhaltung, IT, Projektmanagement, Qualitätsmanagement, CAD, berufsbezogenem Deutsch und Künstlicher Intelligenz im Büro`,
     `- [Online-Kurse für Selbstzahler](${BASE}/kurse): KI-Kurse auf alvatar.de`,

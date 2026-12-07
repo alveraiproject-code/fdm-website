@@ -355,6 +355,11 @@ export default async function Home() {
               </li>
             ))}
           </ol>
+          <p className="mt-10 text-center">
+            <Link href="/ablauf" className="font-semibold text-[#3f74bc] underline">
+              Den ganzen Weg mit Beispielansichten ansehen
+            </Link>
+          </p>
         </div>
       </section>
 

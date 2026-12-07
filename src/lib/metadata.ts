@@ -59,7 +59,7 @@ export const rootMetadata: Metadata = {
 type RouteKey =
   | 'home' | 'kurse' | 'azav' | 'qcg'
   | 'ueber-uns' | 'leitbild' | 'kontakt'
-  | 'impressum' | 'datenschutz' | 'faq'
+  | 'impressum' | 'datenschutz' | 'faq' | 'ablauf'
 
 const routes: Record<RouteKey, { path: string; title: string; description: string }> = {
   home: {
@@ -114,6 +114,12 @@ const routes: Record<RouteKey, { path: string; title: string; description: strin
     title: 'Häufige Fragen zur geförderten Weiterbildung',
     description:
       'Antworten zu Bildungsgutschein, Kosten, Ablauf, Vollzeit und Teilzeit, Technik und Abschluss: die häufigsten Fragen zur Weiterbildung bei der FDM Akademie.',
+  },
+  ablauf: {
+    path: '/ablauf',
+    title: 'So läuft es ab – von der Anfrage bis zum Abschluss',
+    description:
+      'Schritt für Schritt begleitet: Anfrage, Angebot, Bildungsgutschein, Vertrag und Start. Mit Beispielansichten aus dem persönlichen Bereich der FDM Akademie.',
   },
   datenschutz: {
     path: '/datenschutz',

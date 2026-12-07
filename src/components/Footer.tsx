@@ -50,6 +50,7 @@ export default function Footer() {
                 { href: "/azav", label: "Bildungsgutschein" },
                 { href: "/ratgeber", label: "Ratgeber" },
                 { href: "/qcg", label: "QCG-Förderung" },
+                { href: "/ablauf", label: "So läuft es ab" },
                 { href: "/faq", label: "Häufige Fragen" },
                 { href: "/ueber-uns", label: "Über uns" },
                 { href: "/leitbild", label: "Leitbild" },

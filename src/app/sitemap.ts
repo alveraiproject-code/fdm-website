@@ -20,6 +20,7 @@ const fest: { path: string; priority: number; changeFrequency: Eintrag["changeFr
   { path: "/weiterbildung/kursketten", priority: 0.9, changeFrequency: "weekly" },
   { path: "/azav", priority: 0.9, changeFrequency: "monthly" },
   { path: "/qcg", priority: 0.9, changeFrequency: "monthly" },
+  { path: "/ablauf", priority: 0.8, changeFrequency: "monthly" },
   { path: "/faq", priority: 0.8, changeFrequency: "monthly" },
   { path: "/ratgeber", priority: 0.8, changeFrequency: "monthly" },
   { path: "/kurse", priority: 0.7, changeFrequency: "weekly" },
