@@ -130,6 +130,53 @@ export default function DatenschutzPage() {
               wir dafür nicht brauchen. Löschen wir Ihre Daten, löschen wir
               auch diese Dateien.
             </p>
+            <h3 className="font-semibold mb-1">Portal „Mein Bereich“</h3>
+            <p className="mb-3">
+              Interessenten und Teilnehmende können einen Zugang zu unserem
+              Portal unter portal.fdm-akademie.de erhalten. Die Nutzung ist
+              freiwillig; alles, was dort möglich ist, geht auch per E-Mail.
+              Sie melden sich mit Ihrer E-Mail-Adresse und einem
+              sechsstelligen Einmalcode an, den wir Ihnen per E-Mail senden
+              und der zehn Minuten gilt. Ein Passwort gibt es nicht. Den Code
+              speichern wir nur als Prüfwert. Nach der Anmeldung setzen wir
+              ein technisch notwendiges Cookie, das Sie bis zu 30 Tage
+              angemeldet hält und mit der Abmeldung erlischt; es dient nicht
+              der Auswertung Ihres Verhaltens. Wir speichern zu Ihrem Zugang
+              Ihre E-Mail-Adresse, den Zeitpunkt der Einladung und der letzten
+              Anmeldung sowie Anmeldeversuche, um Missbrauch zu verhindern.
+            </p>
+            <p className="mb-3">
+              Im Portal sehen Sie den Stand Ihrer Anmeldung und die
+              Unterlagen, die wir Ihnen gesendet haben. Sie können uns
+              Unterlagen (zum Beispiel den Bildungsgutschein) und Nachrichten
+              senden; beides wird wie eine E-Mail von Ihnen Ihrer Anfrage
+              zugeordnet und kann vom KI-Assistenten ausgewertet werden.
+              Während einer Weiterbildung können Sie dort außerdem Ihre
+              Anschrift und Telefonnummer ändern, Abwesenheiten melden und
+              eine Teilnahmebescheinigung abrufen; den Abruf vermerken wir.
+              Rechtsgrundlage ist die Durchführung vorvertraglicher Maßnahmen
+              und des Vertrags über Ihre Weiterbildung (Art. 6 Abs. 1 lit. b
+              DSGVO). Wir sperren einen Zugang, wenn der Verdacht besteht,
+              dass Unbefugte ihn nutzen, und löschen ihn zusammen mit Ihren
+              übrigen Daten.
+            </p>
+            <h3 className="font-semibold mb-1">Abwesenheiten und Nachweise</h3>
+            <p className="mb-3">
+              Melden Sie uns als Teilnehmerin oder Teilnehmer eine Abwesenheit
+              (im Portal oder per E-Mail), speichern wir den Zeitraum und ob
+              Sie krank waren oder aus einem anderen Grund gefehlt haben. Nach
+              einer Diagnose fragen wir nicht; im Portal gibt es dafür kein
+              Textfeld. Einen Nachweis, etwa die
+              Arbeitsunfähigkeitsbescheinigung, können Sie als Foto oder
+              PDF-Datei einreichen; die Ausfertigung ohne Diagnose genügt.
+              Nachweise liegen nur in Ihrer Teilnehmerakte, werden nicht vom
+              KI-Assistenten ausgewertet und sind nur für die mit der
+              Teilnehmerbetreuung betrauten Beschäftigten einsehbar. Wir
+              benötigen diese Angaben, um Fehlzeiten zu dokumentieren und
+              gegenüber dem Kostenträger nachzuweisen (Art. 6 Abs. 1 lit. b
+              und c DSGVO; soweit es sich um Angaben zur Gesundheit handelt,
+              in Verbindung mit Art. 9 Abs. 2 lit. b DSGVO).
+            </p>
             <h3 className="font-semibold mb-1">Einsatz eines KI-Assistenten</h3>
             <p className="mb-3">
               Zur Unterstützung unserer Beratung setzen wir einen KI-Assistenten
@@ -160,6 +207,22 @@ export default function DatenschutzPage() {
               die den Unterricht durchführen. Darüber informieren wir Sie vor
               der Anmeldung gesondert.
             </p>
+            <h3 className="font-semibold mb-1">Zugang für Arbeitgeber</h3>
+            <p className="mb-3">
+              Beantragt oder trägt Ihr Arbeitgeber Ihre Weiterbildung mit (zum
+              Beispiel bei einer Förderung für Beschäftigte), kann er einen
+              eigenen Zugang zum Portal erhalten. Wir geben Ihre Anmeldung
+              dafür einzeln frei. Ihr Arbeitgeber sieht dann Ihren Namen, die
+              Weiterbildung, den Zeitraum, den Stand der Anmeldung und das
+              Angebot mit den Kosten, das er für seinen Antrag benötigt. Er
+              sieht nicht Ihre Fehlzeiten, Ihren Schriftwechsel mit uns oder
+              Ihren Aufnahmebogen. Die Ansprechperson des Arbeitgebers kann
+              uns dort den Bescheid des Kostenträgers und Nachrichten senden;
+              wir speichern dazu ihren Namen und ihre E-Mail-Adresse.
+              Rechtsgrundlage ist die Durchführung der Weiterbildung und der
+              Förderung, an der Ihr Arbeitgeber beteiligt ist (Art. 6 Abs. 1
+              lit. b und f DSGVO).
+            </p>
             <h3 className="font-semibold mb-1">Speicherdauer</h3>
             <p>
               Wir speichern Ihre Daten, solange es für die Bearbeitung Ihrer
@@ -182,7 +245,7 @@ export default function DatenschutzPage() {
             <ul className="list-disc pl-5 space-y-2 mb-3">
               <li>
                 <strong>Vercel Inc.</strong>, USA: Hosting dieser Website und
-                unseres CRM. Dabei werden die unter „Server-Log-Dateien“
+                unseres CRM samt dem Portal. Dabei werden die unter „Server-Log-Dateien“
                 genannten Zugriffsdaten und die Inhalte der Formulare
                 verarbeitet.
               </li>
@@ -201,7 +264,8 @@ export default function DatenschutzPage() {
                 zu verbessern (Art. 6 Abs. 1 lit. f DSGVO).
               </li>
               <li>
-                <strong>Supabase Inc.</strong>, USA: Datenbank unseres CRM. Die
+                <strong>Supabase Inc.</strong>, USA: Datenbank und Dateiablage
+                unseres CRM und des Portals. Die
                 Daten werden in einem Rechenzentrum in Frankfurt am Main
                 gespeichert.
               </li>
@@ -258,7 +322,9 @@ export default function DatenschutzPage() {
               Diese Website verwendet keine Tracking-Cookies oder
               Analysetools von Drittanbietern. Es werden lediglich
               technisch notwendige Cookies verwendet, um die grundlegende
-              Funktionalität der Website sicherzustellen.
+              Funktionalität der Website sicherzustellen. Das Portal setzt
+              nach der Anmeldung ein technisch notwendiges Cookie (siehe
+              Abschnitt 4).
             </p>
           </div>
 
@@ -288,7 +354,7 @@ export default function DatenschutzPage() {
           </div>
 
           <p className="text-xs text-slate-400 pt-4 border-t border-slate-200">
-            Stand: November 2026
+            Stand: Dezember 2026
           </p>
         </div>
       </div>
