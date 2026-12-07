@@ -185,9 +185,10 @@ export default function DatenschutzPage() {
               Unterlagen (zum Beispiel des Bildungsgutscheins) aus, schlägt passende
               Kurse aus unserem Angebot vor und formuliert Antwortentwürfe.
               Einzelne Antworten, etwa Rückfragen zu Ihrem Anliegen, können
-              automatisch versendet werden; solche E-Mails sind als mit
-              Unterstützung unseres digitalen Assistenten erstellt
-              gekennzeichnet. Die Beratung selbst und alle Entscheidungen
+              automatisch versendet werden. Die erste E-Mail, die Sie auf
+              diesem Weg von uns erhalten, weist darauf hin, dass sie mit
+              Unterstützung unseres digitalen Assistenten erstellt wurde; das
+              gilt dann auch für den weiteren Schriftwechsel. Die Beratung selbst und alle Entscheidungen
               treffen unsere Mitarbeiterinnen und Mitarbeiter. Über eine
               Förderung entscheidet ausschließlich die Agentur für Arbeit oder
               das Jobcenter. Eine automatisierte Entscheidung im Sinne von
@@ -196,6 +197,29 @@ export default function DatenschutzPage() {
               Bearbeitung Ihrer Anfrage (Art. 6 Abs. 1 lit. f DSGVO). Sie
               können dieser Verarbeitung jederzeit widersprechen; wir
               bearbeiten Ihre Anfrage dann ohne den Assistenten.
+            </p>
+            <h3 className="font-semibold mb-1">Telefonassistent</h3>
+            <p className="mb-3">
+              Rufen Sie uns an, kann ein digitaler Telefonassistent Ihren
+              Anruf entgegennehmen. Das ist ein KI-System, kein Mensch; er
+              stellt sich zu Beginn als digitaler Assistent vor und sagt auf
+              Nachfrage, dass er eine KI ist. Er berät nicht, sondern nimmt
+              Ihr Anliegen, Ihren Namen und Ihre E-Mail-Adresse oder
+              Rufnummer auf, damit unser Beratungsteam Ihnen antworten kann.
+              Das Gespräch wird dafür in Echtzeit in Text umgewandelt. Wir
+              speichern die Mitschrift, eine Zusammenfassung, Ihre Rufnummer
+              sowie Zeitpunkt und Dauer des Anrufs zu Ihrer Anfrage; eine
+              Tonaufnahme speichern wir nicht. Die Mitschrift kann wie eine
+              schriftliche Anfrage vom KI-Assistenten ausgewertet werden.
+              Angaben zu Ihrer Gesundheit erfragt der Assistent nicht.
+              Rechtsgrundlage ist die Bearbeitung Ihrer Anfrage (Art. 6 Abs.
+              1 lit. b DSGVO) und unser berechtigtes Interesse, auch dann
+              erreichbar zu sein, wenn gerade niemand persönlich abnehmen
+              kann (Art. 6 Abs. 1 lit. f DSGVO). Möchten Sie nicht mit dem
+              Assistenten sprechen, sagen Sie es ihm oder legen Sie auf; er
+              nimmt dann nichts auf. Sie erreichen uns stattdessen per E-Mail
+              oder über das Formular auf dieser Website und können dort um
+              einen persönlichen Rückruf bitten.
             </p>
             <h3 className="font-semibold mb-1">Weitergabe im Rahmen der Förderung</h3>
             <p className="mb-3">
@@ -224,11 +248,48 @@ export default function DatenschutzPage() {
               lit. b und f DSGVO).
             </p>
             <h3 className="font-semibold mb-1">Speicherdauer</h3>
+            <p className="mb-3">
+              Wir speichern Ihre Daten nur so lange, wie es für den jeweiligen
+              Zweck erforderlich ist:
+            </p>
+            <ul className="list-disc pl-5 space-y-2 mb-3">
+              <li>
+                Anfragen, aus denen keine Teilnahme entsteht, löschen wir
+                zwölf Monate nach dem letzten Kontakt mit Ihnen, samt
+                Schriftwechsel, Gesprächsmitschriften, eingereichten
+                Unterlagen und Portalzugang. So lange halten wir die Angaben
+                für Anschlussfragen und einen späteren Kursbeginn bereit.
+              </li>
+              <li>
+                Kommt ein Vertrag zustande, bewahren wir die Teilnehmerakte
+                (Vertrag, Nachweise über Teilnahme und Fehlzeiten, Abrechnung,
+                Schriftwechsel dazu) zehn Jahre nach Ablauf des Jahres auf, in
+                dem die Weiterbildung endete. Dazu verpflichten uns das
+                Handels- und Steuerrecht (§ 257 HGB, § 147 AO) sowie die
+                Nachweise gegenüber Kostenträger und Zertifizierungsstelle.
+                Rechnungen bewahren wir nach den steuerrechtlichen Fristen auf.
+              </li>
+              <li>
+                Abgeschlossene Vorgänge führen wir in einem Archiv: Sie
+                bleiben gespeichert, werden aber nicht mehr bearbeitet und
+                erhalten keine Nachrichten mehr von uns.
+              </li>
+              <li>
+                Löschen wir einen Vorgang, ist er sofort für die Bearbeitung
+                gesperrt und wird nach 30 Tagen endgültig entfernt, samt den
+                zugehörigen Dateien. Diese Frist schützt vor versehentlichem
+                Löschen. Verlangen Sie selbst die Löschung, entfernen wir die
+                Daten ohne diese Frist, soweit keine Aufbewahrungspflicht
+                entgegensteht.
+              </li>
+              <li>
+                Einmalcodes für das Portal verfallen nach zehn Minuten, die
+                Anmeldung im Portal nach 30 Tagen.
+              </li>
+            </ul>
             <p>
-              Wir speichern Ihre Daten, solange es für die Bearbeitung Ihrer
-              Anfrage und für Anschlussfragen erforderlich ist. Kommt keine
-              Teilnahme zustande, löschen wir die Daten, sobald sie nicht mehr
-              benötigt werden oder Sie Ihre Einwilligung widerrufen, soweit
+              Widerrufen Sie eine Einwilligung oder widersprechen Sie der
+              Verarbeitung, löschen wir die betroffenen Daten früher, soweit
               keine gesetzlichen Aufbewahrungspflichten entgegenstehen.
             </p>
           </div>
@@ -272,6 +333,15 @@ export default function DatenschutzPage() {
               <li>
                 <strong>ALL-INKL.COM – Neue Medien Münnich</strong>,
                 Deutschland: E-Mail-Postfächer und Versand unserer E-Mails.
+              </li>
+              <li>
+                <strong>Placetel</strong> (BroadSoft Germany GmbH, Köln, ein
+                Unternehmen der Cisco-Gruppe): Telefonanlage und
+                Telefonassistent. Verarbeitet werden Ihre Rufnummer, die
+                Verbindungsdaten und der Inhalt des Gesprächs mit dem
+                Assistenten, der dafür in Text umgewandelt wird. Für
+                Spracherkennung, Sprachmodell und Sprachausgabe kann der
+                Anbieter weitere Unterauftragnehmer einsetzen.
               </li>
               <li>
                 <strong>Anthropic PBC</strong>, USA: Bereitstellung des
