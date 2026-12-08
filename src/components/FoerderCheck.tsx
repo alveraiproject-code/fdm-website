@@ -160,7 +160,7 @@ export default function FoerderCheck({ quelle }: { quelle: string }) {
         <h3 className="text-xl font-bold text-slate-900">Vielen Dank für Ihre Angaben</h3>
         <p className="mt-2 text-sm text-slate-600">
           Ihre Anfrage ist bei uns angekommen. Sie erhalten in Kürze eine E-Mail von uns mit passenden Weiterbildungen
-          und den nächsten Schritten.
+          und den nächsten Schritten, spätestens innerhalb von zwei Werktagen.
         </p>
       </div>
     );

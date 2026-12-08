@@ -76,7 +76,7 @@ const routes: Record<RouteKey, { path: string; title: string; description: strin
   },
   azav: {
     path: '/azav',
-    title: 'Bildungsgutschein – geförderte Weiterbildung für Arbeitssuchende',
+    title: 'Bildungsgutschein – geförderte Weiterbildung für Arbeitsuchende',
     description:
       'Bildungsgutschein einfach erklärt: Wer ihn bekommt, wie Sie ihn beantragen und wie Sie damit eine Weiterbildung bei der FDM Akademie starten. Kostenlose Beratung.',
   },
@@ -84,7 +84,7 @@ const routes: Record<RouteKey, { path: string; title: string; description: strin
     path: '/qcg',
     title: 'QCG-Förderung – Qualifizierungschancengesetz für Beschäftigte',
     description:
-      'Qualifizierungschancengesetz: Zuschüsse zu Lehrgangskosten und Arbeitsentgelt für die Weiterbildung von Beschäftigten. So läuft der Antrag, so unterstützt die FDM Akademie.',
+      'Qualifizierungschancengesetz: Förderung der Weiterbildung von Beschäftigten. So läuft der Antrag, so wird abgerechnet, und das bietet der Unternehmensbereich der FDM Akademie.',
   },
   'ueber-uns': {
     path: '/ueber-uns',
@@ -102,7 +102,7 @@ const routes: Record<RouteKey, { path: string; title: string; description: strin
     path: '/kontakt',
     title: 'Kontakt – Kostenlose Beratung zur geförderten Weiterbildung',
     description:
-      'Kostenlose Beratung: Wir finden den passenden Kurs und klären Ihren Förderanspruch. Telefon 07161 6275120 oder Beratung online anfragen.',
+      'Kostenlose Beratung: Wir finden den passenden Kurs und klären mit Ihnen die Fördermöglichkeiten. Telefon 07161 6275120 oder Beratung online anfragen.',
   },
   impressum: {
     path: '/impressum',
@@ -119,7 +119,7 @@ const routes: Record<RouteKey, { path: string; title: string; description: strin
     path: '/ablauf',
     title: 'So läuft es ab – von der Anfrage bis zum Abschluss',
     description:
-      'Schritt für Schritt begleitet: Anfrage, Angebot, Bildungsgutschein, Vertrag und Start. Mit Beispielansichten aus dem persönlichen Bereich der FDM Akademie.',
+      'Schritt für Schritt begleitet: Anfrage, Angebot, Bildungsgutschein, Vertrag und Start, mit Bildungsgutschein, über den Arbeitgeber oder auf eigene Rechnung. Mit Beispielansichten aus dem persönlichen Bereich der FDM Akademie.',
   },
   datenschutz: {
     path: '/datenschutz',

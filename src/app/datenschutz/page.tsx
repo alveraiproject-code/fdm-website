@@ -66,7 +66,9 @@ export default function DatenschutzPage() {
               angegebenen Kontaktdaten zwecks Bearbeitung der Anfrage und für
               den Fall von Anschlussfragen bei uns gespeichert. Diese Daten
               geben wir nicht ohne Ihre Einwilligung weiter. Rechtsgrundlage
-              ist Art. 6 Abs. 1 lit. b DSGVO.
+              sind Ihre Einwilligung (Art. 6 Abs. 1 lit. a DSGVO) und die
+              Durchführung vorvertraglicher Maßnahmen auf Ihre Anfrage hin
+              (Art. 6 Abs. 1 lit. b DSGVO).
               Die Angaben werden in unserer Kundenverwaltung gespeichert; die
               dafür eingesetzten Dienstleister nennen wir in Abschnitt 5.
             </p>
@@ -89,6 +91,27 @@ export default function DatenschutzPage() {
               im Formular gekennzeichnet. Bitte teilen Sie uns im Freitext
               keine besonders schutzwürdigen Daten mit, etwa zu Ihrer
               Gesundheit.
+            </p>
+            <h3 className="font-semibold mb-1">Aufnahmebogen, Vertrag und Befragungen</h3>
+            <p className="mb-3">
+              Für ein Angebot erhalten Sie einen persönlichen Link zu einem
+              Aufnahmebogen. Darin erfragen wir die Angaben, die wir für
+              Angebot, Vertrag und die Abstimmung mit dem Kostenträger
+              brauchen, insbesondere Geburtsdatum, Anschrift, Telefonnummer,
+              die zuständige Agentur für Arbeit oder das Jobcenter, Ihre
+              Kundennummer dort, Angaben zu Schulabschluss, Ausbildung und
+              bisheriger Tätigkeit, den gewünschten Beginn und das Zeitmodell
+              sowie bei Beschäftigten Angaben zum Arbeitgeber. Nach Ihrer
+              Gesundheit fragen wir nicht. Den Teilnehmervertrag können Sie
+              online unterschreiben; dabei speichern wir Ihren Namen, das Bild
+              Ihrer Unterschrift, den Zeitpunkt, die IP-Adresse, die Kennung
+              Ihres Browsers und einen Prüfwert des unterschriebenen
+              Dokuments als Nachweis. Zum Beginn, während und nach der
+              Weiterbildung bitten wir Sie um kurze Rückmeldungen
+              (Teilnehmerbefragung) und fragen bis zu sechs Monate nach dem
+              Ende nach Ihrem beruflichen Verbleib; dazu verpflichten uns
+              die Vorgaben für zugelassene Bildungsträger. Rechtsgrundlage ist
+              Art. 6 Abs. 1 lit. b und c DSGVO.
             </p>
             <h3 className="font-semibold mb-1">Zweck und Rechtsgrundlage</h3>
             <p className="mb-3">
@@ -201,13 +224,17 @@ export default function DatenschutzPage() {
               Inhalt Ihrer Anfrage, Ihrer Antworten und der von Ihnen gesandten
               Unterlagen (zum Beispiel des Bildungsgutscheins oder eines Schreibens
               der Agentur für Arbeit) aus, schlägt passende
-              Kurse aus unserem Angebot vor und formuliert Antwortentwürfe.
-              Einzelne Antworten, etwa Rückfragen zu Ihrem Anliegen, können
-              automatisch versendet werden. Die erste E-Mail, die Sie auf
+              Kurse aus unserem Angebot vor und formuliert Antworten. Antworten
+              auf Ihre Anfrage und das Angebot mit den Unterlagen können
+              automatisch erstellt und versendet werden. Die erste E-Mail, die Sie auf
               diesem Weg von uns erhalten, weist darauf hin, dass sie mit
               Unterstützung unseres digitalen Assistenten erstellt wurde; das
-              gilt dann auch für den weiteren Schriftwechsel. Die Beratung selbst und alle Entscheidungen
-              treffen unsere Mitarbeiterinnen und Mitarbeiter. Über eine
+              gilt dann auch für den weiteren Schriftwechsel. Unser Beratungsteam
+              sieht jeden Vorgang ein und übernimmt, sobald es auf eine
+              persönliche Einschätzung ankommt. Entscheidungen mit rechtlicher
+              Wirkung für Sie, etwa über Ihre Aufnahme oder den Abschluss des
+              Teilnehmervertrags, treffen unsere Mitarbeiterinnen und
+              Mitarbeiter. Über eine
               Förderung entscheidet ausschließlich die Agentur für Arbeit oder
               das Jobcenter. Eine automatisierte Entscheidung im Sinne von
               Art. 22 DSGVO findet nicht statt. Rechtsgrundlage ist unser
@@ -379,7 +406,11 @@ export default function DatenschutzPage() {
               <li>
                 <strong>Anthropic PBC</strong>, USA: Bereitstellung des
                 KI-Assistenten. Übermittelt werden der Inhalt Ihrer Anfrage und
-                des Schriftwechsels. Der Anbieter verwendet diese Daten nicht
+                des Schriftwechsels, Mitschriften von Anrufen, von Ihnen oder
+                Ihrem Arbeitgeber eingereichte Unterlagen und Schreiben (zum
+                Beispiel Bildungsgutschein oder Bescheid) sowie Ihre Angaben
+                für den Lebenslauf. Nachweise zu Abwesenheiten werden nicht
+                übermittelt. Der Anbieter verwendet diese Daten nicht
                 zum Training seiner Modelle.
               </li>
             </ul>
@@ -422,10 +453,10 @@ export default function DatenschutzPage() {
               7. Cookies
             </h2>
             <p>
-              Diese Website verwendet keine Tracking-Cookies oder
-              Analysetools von Drittanbietern. Es werden lediglich
-              technisch notwendige Cookies verwendet, um die grundlegende
-              Funktionalität der Website sicherzustellen. Das Portal setzt
+              Diese Website setzt keine Cookies zur Auswertung oder für
+              Werbung. Die Reichweitenmessung (Abschnitt 5) kommt ohne
+              Cookies aus. Ihre Auswahl im Cookie-Hinweis speichern wir nur
+              in Ihrem Browser. Das Portal setzt
               nach der Anmeldung ein technisch notwendiges Cookie (siehe
               Abschnitt 4).
             </p>

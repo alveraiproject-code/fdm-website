@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { CheckCircle, Compass, KeyRound, MessageCircle, ShieldCheck } from "lucide-react";
+import { Building2, CheckCircle, Compass, KeyRound, Landmark, MessageCircle, ShieldCheck, Wallet } from "lucide-react";
 import BeratungCta from "@/components/BeratungCta";
 import { buildMetadata } from "@/lib/metadata";
 import { breadcrumb } from "@/lib/schema";
@@ -23,7 +23,7 @@ const schritte: Schritt[] = [
     titel: "Sie fragen an",
     text: "Sie schreiben uns über das Formular auf dieser Website, per E-Mail oder rufen an. Es genügt, wenn Sie uns kurz sagen, welche Weiterbildung Sie interessiert und in welcher Situation Sie gerade sind.",
     punkte: [
-      "Sie erhalten zeitnah eine Antwort mit den nächsten Schritten.",
+      "Sie erhalten in Kürze eine Antwort per E-Mail mit den nächsten Schritten, spätestens innerhalb von zwei Werktagen.",
       "Sie müssen noch nichts entscheiden und nichts unterschreiben.",
     ],
   },
@@ -60,7 +60,8 @@ const schritte: Schritt[] = [
     text: "Wenn Sie eine Förderung mit Bildungsgutschein anstreben, nehmen Sie unser Angebot mit in Ihr Beratungsgespräch. Über die Förderung entscheidet Ihre Agentur für Arbeit oder Ihr Jobcenter. Wir sagen Ihnen vorher, welche Unterlagen Sie dabeihaben sollten.",
     punkte: [
       "In Ihrem Bereich steht, dass jetzt das Gespräch ansteht und wer als Nächstes am Zug ist.",
-      "Zahlen Sie selbst oder fördert Ihr Arbeitgeber die Weiterbildung, entfällt dieser Schritt.",
+      "Wird ein Lebenslauf verlangt, erstellen Sie ihn in Ihrem Bereich aus Ihren eigenen Angaben.",
+      "Zahlen Sie selbst oder beantragt Ihr Arbeitgeber die Förderung, entfällt dieser Schritt.",
     ],
   },
   {
@@ -69,6 +70,7 @@ const schritte: Schritt[] = [
     punkte: [
       "Sie müssen nichts ausdrucken und nichts per Post schicken.",
       "Sie sehen sofort, dass Ihr Gutschein bei uns angekommen ist.",
+      "Auch andere Schreiben der Agentur oder des Jobcenters laden Sie dort hoch.",
     ],
     bild: {
       src: "/bilder/portal-beispiel-bildungsgutschein-hochladen.webp",
@@ -103,6 +105,43 @@ const schritte: Schritt[] = [
     titel: "Sie schließen ab",
     text: "Nach erfolgreichem Abschluss erhalten Sie Ihr Zertifikat. Eine Teilnahmebescheinigung rufen Sie bei Bedarf selbst in Ihrem Bereich ab, etwa für Ihre Unterlagen oder eine Bewerbung.",
     punkte: ["Wir bleiben auch während der Weiterbildung für Ihre Fragen erreichbar."],
+  },
+];
+
+// Drei Wege der Finanzierung: was sich am Ablauf ändert und wer mit wem abrechnet.
+const wege = [
+  {
+    icon: Landmark,
+    titel: "Mit Bildungsgutschein",
+    fuer: "Arbeitsuchende und von Arbeitslosigkeit Bedrohte",
+    punkte: [
+      "Sie gehen alle acht Schritte.",
+      "Über den Gutschein entscheidet Ihre Agentur für Arbeit oder Ihr Jobcenter.",
+      "Die Lehrgangskosten rechnen wir direkt mit der zuständigen Stelle ab.",
+    ],
+    link: { href: "/azav", text: "Mehr zum Bildungsgutschein" },
+  },
+  {
+    icon: Building2,
+    titel: "Über den Arbeitgeber",
+    fuer: "Beschäftigte (Qualifizierungschancengesetz)",
+    punkte: [
+      "Statt der Schritte 4 und 5 stellt Ihr Arbeitgeber den Antrag bei der Agentur für Arbeit.",
+      "Ihr Arbeitgeber erhält dafür einen eigenen Unternehmensbereich.",
+      "Bewilligte Lehrgangskosten rechnen wir direkt mit der Agentur ab.",
+    ],
+    link: { href: "/qcg", text: "Mehr zur Förderung für Beschäftigte" },
+  },
+  {
+    icon: Wallet,
+    titel: "Auf eigene Rechnung",
+    fuer: "Selbstzahler und Unternehmen ohne Förderung",
+    punkte: [
+      "Die Schritte 4 und 5 entfallen.",
+      "Die Kosten stehen vollständig im Angebot, bevor Sie sich entscheiden.",
+      "Die Rechnung geht an Sie oder an den Rechnungsempfänger, den Sie uns nennen.",
+    ],
+    link: { href: "/weiterbildung#beratung", text: "Beratung anfragen" },
   },
 ];
 
@@ -244,8 +283,8 @@ export default function AblaufSeite() {
               Acht Schritte, einer nach dem anderen
             </h2>
             <p className="mt-4 text-slate-600">
-              So sieht der Weg bei einer Weiterbildung mit Bildungsgutschein aus. Bei Beschäftigten und Selbstzahlern
-              ist er kürzer; welche Schritte für Sie gelten, zeigt Ihr Bereich.
+              So sieht der Weg bei einer Weiterbildung mit Bildungsgutschein aus. Welche Schritte für Sie gelten und
+              wer gerade am Zug ist, zeigt Ihr Bereich.
             </p>
           </div>
           <ol className="space-y-8">
@@ -295,6 +334,47 @@ export default function AblaufSeite() {
             </Link>
             .
           </p>
+        </div>
+      </section>
+
+      <section className="bg-white py-16">
+        <div className="mx-auto max-w-6xl px-6">
+          <div className="mx-auto mb-10 max-w-2xl text-center">
+            <h2 className="text-3xl font-bold md:text-4xl" style={{ color: "#1e293b" }}>
+              Drei Wege, ein Ablauf
+            </h2>
+            <p className="mt-4 text-slate-600">
+              Wer die Weiterbildung bezahlt, ändert nur wenige Schritte. Über eine Förderung entscheidet immer die
+              Agentur für Arbeit oder das Jobcenter.
+            </p>
+          </div>
+          <ul className="grid gap-6 md:grid-cols-3">
+            {wege.map((w) => {
+              const Icon = w.icon;
+              return (
+                <li key={w.titel} className="flex flex-col rounded-3xl border border-slate-200 bg-slate-50 p-7">
+                  <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-white">
+                    <Icon size={22} style={{ color: "#3f74bc" }} aria-hidden="true" />
+                  </div>
+                  <h3 className="text-lg font-bold" style={{ color: "#1e293b" }}>
+                    {w.titel}
+                  </h3>
+                  <p className="mb-4 mt-1 text-xs font-semibold uppercase tracking-wide text-slate-500">{w.fuer}</p>
+                  <ul className="space-y-2.5">
+                    {w.punkte.map((p) => (
+                      <li key={p} className="flex items-start gap-2 text-sm text-slate-700">
+                        <CheckCircle size={16} className="mt-0.5 shrink-0" style={{ color: "#15803d" }} aria-hidden="true" />
+                        <span>{p}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  <Link href={w.link.href} className="mt-auto pt-5 text-sm font-semibold text-[#3f74bc] underline">
+                    {w.link.text}
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
         </div>
       </section>
 

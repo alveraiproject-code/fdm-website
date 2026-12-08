@@ -234,7 +234,7 @@ export default async function RatgeberArtikelSeite({ params }: Props) {
             <p className="mt-3 text-slate-600">
               Schreiben Sie uns, was Sie beruflich erreichen möchten. Wir empfehlen passende Kurse, erklären den Ablauf
               und geben Ihnen die Unterlagen für Ihr Gespräch bei der Agentur für Arbeit oder beim Jobcenter mit. Wir
-              melden uns innerhalb von zwei Werktagen.
+              antworten in Kürze per E-Mail, spätestens innerhalb von zwei Werktagen.
             </p>
             <p className="mt-6">
               <Link

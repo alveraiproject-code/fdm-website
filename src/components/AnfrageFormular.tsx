@@ -113,8 +113,8 @@ export default function AnfrageFormular({
         <CheckCircle className="mx-auto mb-3 h-10 w-10 text-green-600" aria-hidden="true" />
         <h3 className="text-xl font-bold text-slate-900">Vielen Dank für Ihre Anfrage</h3>
         <p className="mt-2 text-sm text-slate-600">
-          Ihre Nachricht ist bei uns angekommen. Sie erhalten gleich eine Bestätigung per E-Mail; sehen Sie bitte auch
-          im Spam-Ordner nach. Wir melden uns innerhalb von zwei Werktagen bei Ihnen.
+          Ihre Nachricht ist bei uns angekommen. Sie erhalten in den nächsten Minuten eine Eingangsbestätigung per
+          E-Mail; sehen Sie bitte auch im Spam-Ordner nach. Unsere Antwort folgt in Kürze per E-Mail, spätestens innerhalb von zwei Werktagen.
         </p>
       </div>
     );

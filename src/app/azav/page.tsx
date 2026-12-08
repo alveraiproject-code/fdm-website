@@ -13,24 +13,24 @@ const schritte = [
     text: "Kontaktieren Sie uns. Wir beraten Sie kostenlos zu passenden Weiterbildungen, Fördermöglichkeiten und Voraussetzungen.",
   },
   {
-    titel: "Bildungsgutschein beantragen",
-    text: "Mit unserem Angebot beantragen Sie Ihren Bildungsgutschein bei der Agentur für Arbeit oder dem Jobcenter.",
+    titel: "Gespräch bei Agentur oder Jobcenter",
+    text: "Sie erhalten von uns ein Angebot mit allen Unterlagen und nehmen es mit in Ihr Gespräch. Über den Bildungsgutschein entscheidet Ihre Agentur für Arbeit oder Ihr Jobcenter.",
   },
   {
-    titel: "Anmeldung & Start",
-    text: "Nach Erhalt des Gutscheins melden Sie sich bei uns an und starten Ihre Weiterbildung online.",
+    titel: "Gutschein hochladen & Vertrag",
+    text: "Sie laden den Gutschein als Foto in Ihrem persönlichen Bereich hoch oder senden ihn per E-Mail. Den Vertrag unterschreiben Sie online; die Lehrgangskosten rechnen wir direkt mit der zuständigen Stelle ab.",
   },
   {
-    titel: "Abschluss & Zertifikat",
-    text: "Nach erfolgreichem Abschluss erhalten Sie Ihr Zertifikat des Bildungsträgers.",
+    titel: "Start & Abschluss",
+    text: "Sie lernen live im virtuellen Klassenzimmer und erhalten nach erfolgreichem Abschluss Ihr Zertifikat des Bildungsträgers.",
   },
 ];
 
 const voraussetzungen = [
-  "Sie sind arbeitssuchend oder von Arbeitslosigkeit bedroht",
-  "Sie beziehen Arbeitslosengeld I (ALG I)",
-  "Sie beziehen Grundsicherungsgeld, früher Bürgergeld (Jobcenter)",
-  "Sie sind in einem Bereich tätig, in dem Weiterbildungsbedarf besteht",
+  "Sie sind arbeitslos oder arbeitsuchend gemeldet",
+  "Sie sind von Arbeitslosigkeit bedroht, zum Beispiel nach einer Kündigung oder bei einem befristeten Vertrag",
+  "Sie beziehen Arbeitslosengeld oder Grundsicherungsgeld, früher Bürgergeld (Jobcenter)",
+  "Die Weiterbildung ist notwendig, damit Sie beruflich wieder Fuß fassen",
 ];
 
 export default function BildungsgutscheinPage() {
@@ -46,7 +46,7 @@ export default function BildungsgutscheinPage() {
                 style={{ background: "rgba(255,255,255,0.1)", color: "#bae6fd" }}
               >
                 <Award size={14} aria-hidden="true" />
-                Förderung für Arbeitssuchende
+                Förderung für Arbeitsuchende
               </div>
               <h1 className="text-4xl md:text-5xl font-bold leading-tight mb-5">Weiterbildung mit Bildungsgutschein</h1>
               <p className="text-lg leading-relaxed mb-6" style={{ color: "#cbd5e1" }}>
@@ -102,8 +102,9 @@ export default function BildungsgutscheinPage() {
               Wer bekommt einen Bildungsgutschein?
             </h2>
             <p className="text-slate-600 max-w-xl mx-auto">
-              Eine Förderung kommt in Frage, wenn eine der folgenden Voraussetzungen zutrifft. Die Entscheidung trifft
-              Ihre Agentur für Arbeit oder Ihr Jobcenter.
+              Ein Bildungsgutschein kommt in Frage, wenn eine der ersten drei Situationen auf Sie zutrifft und die
+              Weiterbildung für Ihren beruflichen Weg notwendig ist. Die Entscheidung trifft Ihre Agentur für Arbeit
+              oder Ihr Jobcenter im persönlichen Gespräch.
             </p>
           </div>
           <div className="grid sm:grid-cols-2 gap-4 max-w-3xl mx-auto">
@@ -121,8 +122,15 @@ export default function BildungsgutscheinPage() {
       <section className="py-16 bg-slate-50">
         <div className="max-w-5xl mx-auto px-6">
           <h2 className="text-3xl font-bold text-center mb-12" style={{ color: "#1e293b" }}>
-            In vier Schritten zur geförderten Weiterbildung
+            In vier Schritten zur Weiterbildung mit Bildungsgutschein
           </h2>
+          <p className="-mt-6 mb-10 text-center text-sm text-slate-600">
+            Jeden Schritt mit Beispielansichten zeigt die Seite{" "}
+            <Link href="/ablauf" className="font-semibold text-[#3f74bc] underline">
+              So läuft es ab
+            </Link>
+            .
+          </p>
           <ol className="grid md:grid-cols-4 gap-6">
             {schritte.map((s, i) => (
               <li key={s.titel} className="text-center">
@@ -191,11 +199,12 @@ export default function BildungsgutscheinPage() {
                 <Sparkles size={12} aria-hidden="true" />
                 Alternativ: Qualifizierungschancengesetz (QCG)
               </div>
-              <h2 className="text-xl md:text-2xl font-bold mb-2">Noch in Beschäftigung? Dann gilt das QCG für Sie.</h2>
+              <h2 className="text-xl md:text-2xl font-bold mb-2">Noch in Beschäftigung? Dann kommt das QCG in Frage.</h2>
               <p className="text-sm leading-relaxed max-w-2xl" style={{ color: "#bbf7d0" }}>
-                Der Bildungsgutschein ist für Arbeitssuchende. Wenn Sie aktuell angestellt sind, kann Ihr Arbeitgeber
-                über das Qualifizierungschancengesetz je nach Betriebsgröße bis zu 100 % der Kurskosten erstattet
-                bekommen.
+                Wenn Sie aktuell angestellt sind, kann Ihr Arbeitgeber die Förderung über das
+                Qualifizierungschancengesetz beantragen. Die Agentur für Arbeit kann die Lehrgangskosten je nach
+                Betriebsgröße ganz oder teilweise übernehmen und rechnet sie dann direkt mit uns ab. Über die
+                Förderung entscheidet die Agentur.
               </p>
             </div>
             <div className="flex-shrink-0">

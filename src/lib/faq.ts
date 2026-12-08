@@ -37,7 +37,7 @@ export function fragen(z: { gesamt: number; vollzeit: number; teilzeit: number; 
       rubrik: "Über die FDM Akademie",
       frage: "Wie sieht ein Lerntag in Vollzeit aus?",
       antwort:
-        "Ein Lerntag in Vollzeit beginnt um 8:00 Uhr und endet um 16:15 Uhr, montags bis freitags. Er besteht aus zehn Unterrichtseinheiten zu je 45 Minuten, die meist als Doppelstunden stattfinden. Dazwischen liegen drei kurze Pausen von je fünf Minuten und eine Mittagspause von 30 Minuten. Im Training lernen die Teilnehmenden gemeinsam in der Gruppe mit Trainerinnen und Trainern, in der Lernbegleitung arbeiten sie in ihrem eigenen Tempo an Übungen und Projektaufgaben und erhalten bei Bedarf Unterstützung. Teilzeitkurse finden vormittags statt.",
+        "Ein Lerntag in Vollzeit beginnt um 8:00 Uhr und endet um 16:15 Uhr, montags bis freitags. Er besteht aus zehn Unterrichtseinheiten zu je 45 Minuten, die meist als Doppelstunden stattfinden. Dazwischen liegen drei kurze Pausen von je fünf Minuten und eine Mittagspause von 30 Minuten. Im Training lernen die Teilnehmenden gemeinsam in der Gruppe mit Trainerinnen und Trainern, in der Lernbegleitung arbeiten sie in ihrem eigenen Tempo an Übungen und Projektaufgaben und erhalten bei Bedarf Unterstützung. Die Unterrichtszeiten in Teilzeit nennt die FDM Akademie im Angebot.",
     },
     {
       rubrik: "Teilnahme",
@@ -75,25 +75,25 @@ export function fragen(z: { gesamt: number; vollzeit: number; teilzeit: number; 
       rubrik: "Förderung",
       frage: "Was ist ein Bildungsgutschein und wie bekomme ich ihn?",
       antwort:
-        "Ein Bildungsgutschein ist die Zusage der Agentur für Arbeit oder des Jobcenters, die Kosten einer zugelassenen Weiterbildung zu übernehmen. Er nennt das Bildungsziel, die Dauer, den Geltungsbereich und eine Gültigkeitsfrist, innerhalb der die Weiterbildung beginnen muss. Der Weg: Sie lassen sich bei der FDM Akademie kostenlos beraten, sprechen mit Ihrer Vermittlungsfachkraft über die Weiterbildung und reichen den Gutschein nach der Bewilligung beim Bildungsträger ein.",
+        "Ein Bildungsgutschein ist die Zusage der Agentur für Arbeit oder des Jobcenters, die Kosten einer zugelassenen Weiterbildung zu übernehmen. Er nennt das Bildungsziel, die Dauer, den Geltungsbereich und eine Gültigkeitsfrist, innerhalb der die Weiterbildung beginnen muss. Der Weg: Sie lassen sich bei der FDM Akademie kostenlos beraten, sprechen mit Ihrer Vermittlungsfachkraft über die Weiterbildung und laden den Gutschein nach der Bewilligung in Ihrem persönlichen Bereich hoch oder senden ihn per E-Mail. Den Teil für den Bildungsträger füllt die FDM Akademie aus. Alle Schritte zeigt die Seite fdm-group.de/ablauf.",
     },
     {
       rubrik: "Förderung",
       frage: "Was kostet eine Weiterbildung bei der FDM Akademie?",
       antwort:
-        "Mit einem bewilligten Bildungsgutschein übernimmt die Agentur für Arbeit oder das Jobcenter die Lehrgangskosten der zugelassenen Weiterbildung. Bei einer Förderung über das Qualifizierungschancengesetz erhält der Arbeitgeber Zuschüsse zu den Lehrgangskosten. Welche Förderung für einen bestimmten Kurs in Frage kommt und was eine Teilnahme ohne Förderung kostet, klärt die FDM Akademie in der kostenlosen Beratung. Die Beratung selbst ist kostenlos und unverbindlich.",
+        "Mit einem bewilligten Bildungsgutschein übernimmt die Agentur für Arbeit oder das Jobcenter die Lehrgangskosten der zugelassenen Weiterbildung. Bei einer Förderung über das Qualifizierungschancengesetz kann die Agentur für Arbeit die Lehrgangskosten je nach Betriebsgröße ganz oder teilweise übernehmen; bewilligte Lehrgangskosten rechnet die FDM Akademie direkt mit der Agentur ab. Welche Förderung für einen bestimmten Kurs in Frage kommt und was eine Teilnahme ohne Förderung kostet, klärt die FDM Akademie in der kostenlosen Beratung. Die Beratung selbst ist kostenlos und unverbindlich.",
     },
     {
       rubrik: "Förderung",
       frage: "Wie funktioniert die Förderung für Beschäftigte nach dem Qualifizierungschancengesetz?",
       antwort:
-        "Beim Qualifizierungschancengesetz beantragt der Arbeitgeber die Förderung bei der Agentur für Arbeit. Je nach Betriebsgröße kann er Zuschüsse zu den Lehrgangskosten und zum Arbeitsentgelt während der Weiterbildung erhalten. Voraussetzung ist unter anderem, dass die Weiterbildung mehr als 120 Stunden dauert und bei einem zugelassenen Träger stattfindet. Die FDM Akademie unterstützt Arbeitgeber und Beschäftigte bei der Vorbereitung des Antrags.",
+        "Beim Qualifizierungschancengesetz beantragt der Arbeitgeber die Förderung bei der Agentur für Arbeit. Je nach Betriebsgröße kann die Agentur die Lehrgangskosten ganz oder teilweise übernehmen und dem Arbeitgeber einen Zuschuss zum Arbeitsentgelt während der Weiterbildung zahlen. Voraussetzung ist unter anderem, dass die Weiterbildung mehr als 120 Stunden dauert und bei einem zugelassenen Träger stattfindet. Bewilligte Lehrgangskosten rechnet die FDM Akademie monatlich direkt mit der Agentur ab; der Arbeitgeber erhält nur dann eine Rechnung, wenn die Agentur einen Teil nicht übernimmt oder die Weiterbildung ohne Förderung stattfinden soll. Den Teilnehmervertrag schließt die teilnehmende Person. Arbeitgeber erhalten auf Wunsch einen eigenen Unternehmensbereich mit dem Stand je Person, den Unterlagen für den Antrag und der Möglichkeit, den Bescheid hochzuladen.",
     },
     {
       rubrik: "Förderung",
       frage: "Was bedeutet AZAV?",
       antwort:
-        "AZAV steht für Akkreditierungs- und Zulassungsverordnung Arbeitsförderung. Die Verordnung regelt, welche Bildungsträger und welche Maßnahmen von der Agentur für Arbeit und den Jobcentern gefördert werden dürfen. Die FDM GmbH ist als Träger nach AZAV zugelassen. Zusätzlich braucht jede einzelne Weiterbildung eine eigene Maßnahmezulassung; zugelassene Kurse der FDM Akademie sind auf der Website mit „AZAV-zugelassen“ gekennzeichnet.",
+        "AZAV steht für Akkreditierungs- und Zulassungsverordnung Arbeitsförderung. Die Verordnung regelt, welche Bildungsträger und welche Maßnahmen von der Agentur für Arbeit und den Jobcentern gefördert werden dürfen. Die FDM GmbH ist als Träger nach AZAV zugelassen. Welche Förderung für eine bestimmte Weiterbildung in Frage kommt, klärt die FDM Akademie in der kostenlosen Beratung; die Entscheidung trifft die Agentur für Arbeit oder das Jobcenter.",
     },
     {
       rubrik: "Teilnahme",
@@ -115,9 +115,27 @@ export function fragen(z: { gesamt: number; vollzeit: number; teilzeit: number; 
     },
     {
       rubrik: "Teilnahme",
+      frage: "Was ist der persönliche Bereich „Mein Bereich“?",
+      antwort:
+        "Zu Ihrer Anmeldung richtet die FDM Akademie auf Wunsch einen persönlichen Bereich ein (portal.fdm-akademie.de). Sie melden sich mit Ihrer E-Mail-Adresse und einem sechsstelligen Code an, den Sie per E-Mail erhalten; ein Passwort gibt es nicht. Dort sehen Sie, wo Ihre Anmeldung steht und wer als Nächstes am Zug ist, finden Ihr Angebot und Ihre Unterlagen, laden den Bildungsgutschein oder ein Schreiben der Agentur hoch, stellen Fragen und können sich aus Ihren eigenen Angaben einen Lebenslauf erstellen lassen. Während der Weiterbildung melden Sie dort eine Abwesenheit und rufen Ihre Teilnahmebescheinigung ab. Alles geht auch per E-Mail.",
+    },
+    {
+      rubrik: "Teilnahme",
+      frage: "Muss ich für die Anmeldung etwas ausdrucken oder per Post schicken?",
+      antwort:
+        "Nein. Den Aufnahmebogen füllen Sie am Handy oder Computer aus, das Angebot erhalten Sie per E-Mail, den Bildungsgutschein fotografieren Sie, und den Teilnehmervertrag unterschreiben Sie am Bildschirm mit dem Finger oder der Maus. Das Original Ihres Bildungsgutscheins behalten Sie.",
+    },
+    {
+      rubrik: "Förderung",
+      frage: "Wer bekommt die Rechnung für die Weiterbildung?",
+      antwort:
+        "Mit Bildungsgutschein rechnet die FDM Akademie die Lehrgangskosten direkt mit der Agentur für Arbeit oder dem Jobcenter ab. Bei einer bewilligten Förderung für Beschäftigte rechnet sie die bewilligten Lehrgangskosten ebenfalls direkt mit der Agentur für Arbeit ab; der Arbeitgeber erhält nur für einen nicht übernommenen Anteil eine Rechnung. Wer ohne Förderung teilnimmt, erhält die Rechnung selbst oder nennt einen Rechnungsempfänger, zum Beispiel den Arbeitgeber. Die Kosten stehen vorher vollständig im Angebot.",
+    },
+    {
+      rubrik: "Teilnahme",
       frage: "Wie nehme ich Kontakt mit der FDM Akademie auf?",
       antwort:
-        "Am einfachsten über das Beratungsformular auf fdm-group.de/weiterbildung oder telefonisch unter 07161 6275120 (Montag bis Freitag, 8 bis 17 Uhr). Die FDM Akademie meldet sich innerhalb von zwei Werktagen und bespricht mit Ihnen den passenden Kurs, den Ablauf und die Fördermöglichkeiten.",
+        "Am einfachsten über das Beratungsformular auf fdm-group.de/weiterbildung, per E-Mail an beratung@fdm-akademie.de oder telefonisch unter 07161 6275120 (Montag bis Freitag, 8 bis 17 Uhr). Ist gerade niemand frei, nimmt ein digitaler Telefonassistent Ihr Anliegen auf. Die FDM Akademie antwortet in Kürze per E-Mail, spätestens innerhalb von zwei Werktagen, und bespricht mit Ihnen den passenden Kurs, den Ablauf und die Fördermöglichkeiten.",
     },
     {
       rubrik: "Online-Kurse",

@@ -66,6 +66,11 @@ export default function Footer() {
                 </li>
               ))}
               <li>
+                <a href="https://portal.fdm-akademie.de/portal" className="hover:text-white transition-colors">
+                  Mein Bereich (Anmeldung)
+                </a>
+              </li>
+              <li>
                 <a
                   href="https://alvatar.de"
                   target="_blank"

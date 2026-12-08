@@ -70,7 +70,7 @@ export const RATGEBER_2026_12: RatgeberArtikel[] = [
           "Angebot einholen: Der Bildungsträger nennt Inhalte, Umfang in Unterrichtseinheiten, Dauer, Zeitmodell und Kosten.",
           "Mit dem Arbeitgeber-Service der Agentur für Arbeit sprechen und den Antrag stellen, und zwar vor Beginn der Weiterbildung. Leistungen der Arbeitsförderung werden nur erbracht, wenn sie vorher beantragt wurden.",
           "Entscheidung abwarten: Die Agentur für Arbeit stellt einen Bildungsgutschein aus oder bewilligt die Förderung ohne Gutschein, wenn alle Beteiligten einverstanden sind.",
-          "Weiterbildung beginnen. Der Bildungsträger meldet Beginn, Teilnahme und Ende an die Agentur für Arbeit.",
+          "Weiterbildung beginnen. Der Bildungsträger meldet Beginn, Teilnahme und Ende an die Agentur für Arbeit. Bewilligte Lehrgangskosten rechnen wir als Bildungsträger direkt mit der Agentur für Arbeit ab; der Arbeitgeber erhält nur für einen nicht übernommenen Anteil eine Rechnung.",
         ],
       },
       {

@@ -13,7 +13,7 @@ export default function ImpressumPage() {
         <div className="space-y-8 text-slate-700 text-sm leading-relaxed">
           <div>
             <h2 className="font-bold text-base mb-2" style={{ color: "#1e293b" }}>
-              Angaben gemäß § 5 TMG
+              Angaben gemäß § 5 DDG
             </h2>
             <p>
               FDM GmbH
@@ -113,10 +113,10 @@ export default function ImpressumPage() {
             </h2>
             <h3 className="font-semibold mb-1">Haftung für Inhalte</h3>
             <p className="mb-3">
-              Als Diensteanbieter sind wir gemäß § 7 Abs. 1 TMG für eigene
+              Als Diensteanbieter sind wir gemäß § 7 Abs. 1 DDG für eigene
               Inhalte auf diesen Seiten nach den allgemeinen Gesetzen
-              verantwortlich. Nach §§ 8 bis 10 TMG sind wir als
-              Diensteanbieter jedoch nicht verpflichtet, übermittelte oder
+              verantwortlich. Wir sind als Diensteanbieter jedoch nicht
+              verpflichtet, übermittelte oder
               gespeicherte fremde Informationen zu überwachen oder nach
               Umständen zu forschen, die auf eine rechtswidrige Tätigkeit
               hinweisen.

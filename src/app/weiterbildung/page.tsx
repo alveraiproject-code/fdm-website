@@ -148,11 +148,11 @@ export default async function WeiterbildungPage() {
             <KatalogListe kurse={kurse} />
           ) : (
             <div className="rounded-2xl border border-slate-200 bg-white p-8 text-center">
-              <h3 className="text-lg font-semibold text-slate-900">Unser neues Kursangebot ist in Vorbereitung</h3>
+              <h3 className="text-lg font-semibold text-slate-900">Das Kursangebot lädt gerade nicht</h3>
               <p className="mx-auto mt-2 max-w-2xl text-sm text-slate-600">
-                Wir erweitern unser gefördertes Angebot gerade um zahlreiche Weiterbildungen aus IT, kaufmännischen
-                Berufen, Gesundheit, Technik und Sprachen. Sagen Sie uns, was Sie interessiert. Wir beraten Sie
-                persönlich und melden uns, sobald der passende Kurs startet.
+                Bitte laden Sie die Seite in einigen Minuten neu. Sie können uns auch gleich schreiben, was Sie
+                interessiert: Weiterbildungen aus IT, kaufmännischen Berufen, Gesundheit, Technik und Sprachen. Wir
+                beraten Sie persönlich und nennen Ihnen passende Kurse.
               </p>
             </div>
           )}
@@ -164,8 +164,8 @@ export default async function WeiterbildungPage() {
           <div>
             <h2 className="text-2xl font-bold text-slate-900">Kostenlose Beratung</h2>
             <p className="mt-3 text-slate-600">
-              Schreiben Sie uns kurz, worum es geht. Wir melden uns innerhalb von zwei Werktagen und besprechen mit
-              Ihnen den passenden Kurs, den Ablauf und die Fördermöglichkeiten.
+              Schreiben Sie uns kurz, worum es geht. Wir antworten in Kürze per E-Mail, spätestens innerhalb von zwei Werktagen, und besprechen
+              mit Ihnen den passenden Kurs, den Ablauf und die Fördermöglichkeiten.
             </p>
             <ul className="mt-6 space-y-3 text-sm text-slate-700">
               <li>
@@ -173,13 +173,14 @@ export default async function WeiterbildungPage() {
                 Jobcenter. Wir unterstützen Sie bei der Vorbereitung des Gesprächs.
               </li>
               <li>
-                <strong>Beschäftigte:</strong> Über das Qualifizierungschancengesetz kann Ihr Arbeitgeber Zuschüsse zu
-                Lehrgangskosten und Arbeitsentgelt erhalten.
+                <strong>Beschäftigte:</strong> Über das Qualifizierungschancengesetz kann die Agentur für Arbeit
+                Lehrgangskosten übernehmen und Ihrem Arbeitgeber einen Zuschuss zum Arbeitsentgelt zahlen. Den Antrag
+                stellt Ihr Arbeitgeber.
               </li>
               <li>
                 <strong>Telefon:</strong>{" "}
                 <a href="tel:+4971616275120" className="text-[#3f74bc] underline">
-                  07161 62 75 120
+                  07161 6275120
                 </a>
               </li>
             </ul>

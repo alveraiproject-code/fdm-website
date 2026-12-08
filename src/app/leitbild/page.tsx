@@ -97,9 +97,9 @@ export default function LeitbildPage() {
           </h2>
           <p className="text-slate-700 leading-relaxed">
             Die FDM GmbH bietet hochwertige Bildungsprogramme und berufliche
-            Weiterbildungen im Bereich{" "}
-            <strong>Online-Marketing, Social Media Management</strong> und{" "}
-            <strong>digitale Wirtschaft</strong> an. Unsere Kunden sind{" "}
+            Weiterbildungen in{" "}
+            <strong>IT, kaufmännischen Berufen, Gesundheit, Technik, Medien und Sprachen</strong>{" "}
+            an, live im <strong>virtuellen Klassenzimmer</strong>. Unsere Kunden sind{" "}
             <strong>Arbeitsuchende, Berufseinsteiger, Quereinsteiger</strong>{" "}
             und <strong>Beschäftigte</strong>, die sich weiterqualifizieren
             möchten. Unser Fokus liegt darauf, unseren Teilnehmern praxisnahe

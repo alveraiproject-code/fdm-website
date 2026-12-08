@@ -257,7 +257,7 @@ export default async function FachbereichSeite({ params }: Props) {
             <h2 className="text-2xl font-bold text-slate-900">Beratung zum Bereich {bereich.name}</h2>
             <p className="mt-3 text-slate-600">
               Schreiben Sie uns, was Sie beruflich erreichen möchten. Wir empfehlen passende Kurse, erklären den Ablauf
-              und klären mit Ihnen die Fördermöglichkeiten. Wir melden uns innerhalb von zwei Werktagen.
+              und klären mit Ihnen die Fördermöglichkeiten. Wir antworten in Kürze per E-Mail, spätestens innerhalb von zwei Werktagen.
             </p>
             <h3 className="mt-8 font-semibold text-slate-900">Weitere Fachbereiche</h3>
             <ul className="mt-3 flex flex-wrap gap-2">

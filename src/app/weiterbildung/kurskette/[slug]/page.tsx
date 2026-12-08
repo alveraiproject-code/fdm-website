@@ -279,7 +279,7 @@ export default async function KettenSeite({ params }: Props) {
               <Link href="/qcg" className="text-[#3f74bc] underline">
                 Qualifizierungschancengesetz
               </Link>{" "}
-              in Frage, das unter anderem einen Umfang von mehr als 120 Unterrichtseinheiten voraussetzt.
+              in Frage, das unter anderem einen Umfang von mehr als 120 Stunden voraussetzt.
               {ueberGrenze
                 ? ` ${optional.length ? "Die Grundkette" : "Die Kette"} umfasst ${kette.grund.ue.toLocaleString("de-DE")} Unterrichtseinheiten.`
                 : ""}{" "}

@@ -246,7 +246,7 @@ export default function KontaktPage() {
                         Vielen Dank für Ihre Anfrage!
                       </h2>
                       <p className="text-slate-600 text-sm">
-                        Ihre Nachricht ist bei uns angekommen. Wir melden uns innerhalb von zwei Werktagen bei Ihnen.
+                        Ihre Nachricht ist bei uns angekommen. Wir antworten in Kürze per E-Mail, spätestens innerhalb von zwei Werktagen.
                       </p>
                       <p className="mx-auto mt-4 max-w-md text-slate-600 text-sm">
                         Sie erhalten in den nächsten Minuten eine Eingangsbestätigung per E-Mail. Kommt sie nicht an,
@@ -271,8 +271,8 @@ export default function KontaktPage() {
                           Nachricht senden
                         </h2>
                         <p className="mt-1.5 text-sm text-slate-600">
-                          Ihre Nachricht geht direkt an unser Beratungsteam. Sie erhalten sofort eine
-                          Eingangsbestätigung und innerhalb von zwei Werktagen eine Antwort per E-Mail.
+                          Ihre Nachricht geht direkt an unser Beratungsteam. Sie erhalten in den nächsten Minuten eine
+                          Eingangsbestätigung und unsere Antwort in Kürze per E-Mail, spätestens innerhalb von zwei Werktagen.
                         </p>
                       </div>
 

@@ -79,18 +79,18 @@ export default function CookieBanner() {
         {/* Body */}
         <div className="px-6 py-5">
           <p className="text-sm text-slate-600 leading-relaxed mb-4">
-            Wir verwenden Cookies und ähnliche Technologien auf unserer Website.
-            Einige davon sind technisch notwendig, andere helfen uns, diese
-            Website und Ihre Erfahrung zu verbessern. Sie können Ihre Auswahl
-            jederzeit in unserer{" "}
+            Diese Website kommt ohne Cookies für Auswertung und Werbung aus.
+            Ihre Auswahl speichern wir nur in Ihrem Browser; sie gilt, falls
+            wir später optionale Dienste einsetzen. Einzelheiten stehen in
+            unserer{" "}
             <Link
               href="/datenschutz"
               className="underline font-medium hover:text-[#3f74bc]"
               style={{ color: "#3f74bc" }}
             >
               Datenschutzerklärung
-            </Link>{" "}
-            anpassen.
+            </Link>
+            .
           </p>
 
           {/* Cookie categories summary */}
@@ -181,8 +181,9 @@ export default function CookieBanner() {
                   <BarChart2 size={13} /> Analyse-Cookies
                 </div>
                 <p className="leading-relaxed">
-                  Helfen uns zu verstehen, wie Besucher mit der Website interagieren. Alle
-                  Daten werden anonymisiert erfasst. Derzeit setzen wir keine Analyse-Tools ein.
+                  Würden uns helfen zu verstehen, wie Besucher die Website nutzen. Derzeit setzen
+                  wir keine Analyse-Cookies ein; unsere Reichweitenmessung kommt ohne Cookies aus
+                  und erkennt Sie nicht wieder.
                 </p>
               </div>
               <div className="bg-slate-50 rounded-xl p-4 border border-slate-200">

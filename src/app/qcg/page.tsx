@@ -16,6 +16,12 @@ import {
   Info,
   FileText,
   PenLine,
+  Landmark,
+  Receipt,
+  LayoutDashboard,
+  Upload,
+  Users,
+  FileCheck,
 } from "lucide-react";
 import BeratungCta from "@/components/BeratungCta";
 import FoerderCheckAbschnitt from "@/components/FoerderCheckAbschnitt";
@@ -112,7 +118,7 @@ const steps = [
   {
     step: "2",
     title: "Angebot und Unterlagen",
-    desc: "Sie erhalten je Person ein Angebot mit den Angaben zur Maßnahme und den vorbereiteten Bescheinigungen für Ihren Antrag, auf Wunsch in einem eigenen Unternehmensbereich.",
+    desc: "Sie erhalten je Person ein Angebot mit den Angaben zur Maßnahme und den vorbereiteten Bescheinigungen für Ihren Antrag, per E-Mail und in Ihrem Unternehmensbereich.",
     icon: FileText,
   },
   {
@@ -124,20 +130,119 @@ const steps = [
   {
     step: "4",
     title: "Entscheidung der Agentur",
-    desc: "Über die Förderung entscheidet die Agentur für Arbeit. Den Bescheid senden Sie uns oder laden ihn in Ihrem Unternehmensbereich hoch.",
+    desc: "Über die Förderung entscheidet die Agentur für Arbeit. Den Bescheid laden Sie in Ihrem Unternehmensbereich hoch oder senden ihn uns per E-Mail; wir leiten die nächsten Schritte ein.",
     icon: Award,
   },
   {
     step: "5",
     title: "Vertrag und Start",
-    desc: "Den Teilnehmervertrag schließen wir mit der teilnehmenden Person. Danach steht der Starttermin fest, und wir melden uns mit allem für den ersten Tag.",
+    desc: "Den Teilnehmervertrag schließen wir mit der teilnehmenden Person, online und ohne Papier. Danach steht der Starttermin fest, und wir melden uns mit allem für den ersten Tag.",
     icon: PenLine,
   },
   {
     step: "6",
-    title: "Abschluss",
-    desc: "Nach dem erfolgreichen Abschluss erhält Ihre Mitarbeiterin oder Ihr Mitarbeiter das Zertifikat. Die Agentur zahlt bewilligte Zuschüsse nach ihrem Bescheid aus.",
+    title: "Abrechnung und Abschluss",
+    desc: "Bewilligte Lehrgangskosten rechnen wir monatlich direkt mit der Agentur für Arbeit ab. Nach dem erfolgreichen Abschluss erhält Ihre Mitarbeiterin oder Ihr Mitarbeiter das Zertifikat.",
     icon: CheckCircle,
+  },
+];
+
+// Wer zahlt was: mit und ohne bewilligte Förderung.
+const zahlwege = [
+  {
+    icon: Landmark,
+    titel: "Mit bewilligter Förderung",
+    farbe: "#15803d",
+    grund: "#f0fdf4",
+    rand: "#bbf7d0",
+    punkte: [
+      "Die bewilligten Lehrgangskosten rechnen wir monatlich direkt mit der Agentur für Arbeit ab.",
+      "Ihr Unternehmen erhält dafür keine Rechnung und muss nichts vorstrecken.",
+      "Einen bewilligten Zuschuss zum Arbeitsentgelt zahlt die Agentur an Ihr Unternehmen.",
+      "Übernimmt die Agentur nach ihrem Bescheid nur einen Teil, berechnen wir Ihnen allein den Rest, monatlich nachträglich.",
+    ],
+  },
+  {
+    icon: Receipt,
+    titel: "Ohne Förderung oder auf eigenen Wunsch",
+    farbe: "#1d4ed8",
+    grund: "#eff6ff",
+    rand: "#bfdbfe",
+    punkte: [
+      "Bewilligt die Agentur nicht, entscheiden Sie frei, ob die Weiterbildung trotzdem stattfinden soll.",
+      "Möchten Sie von vornherein selbst zahlen, geht das ebenso; der Antrag entfällt dann.",
+      "In beiden Fällen erhält Ihr Unternehmen die Rechnung monatlich nachträglich.",
+      "Die Kosten stehen vorher vollständig im Angebot.",
+    ],
+  },
+];
+
+// Was der Unternehmensbereich kann.
+const bereich = [
+  {
+    icon: LayoutDashboard,
+    titel: "Stand je Person",
+    text: "Sie sehen für jede angemeldete Person, wo die Anmeldung steht und wer als Nächstes am Zug ist.",
+  },
+  {
+    icon: FileText,
+    titel: "Unterlagen für den Antrag",
+    text: "Angebot, Angaben zur Maßnahme und vorbereitete Bescheinigungen liegen an einem Ort bereit.",
+  },
+  {
+    icon: FileCheck,
+    titel: "Kostenübernahme online",
+    text: "Sie bestätigen die Vereinbarung mit einem Klick, ohne Ausdruck und ohne Postweg.",
+  },
+  {
+    icon: Upload,
+    titel: "Bescheid hochladen",
+    text: "Ein Foto oder PDF genügt. Wir lesen das Schreiben sofort aus und melden uns mit dem nächsten Schritt.",
+  },
+  {
+    icon: Users,
+    titel: "Mehrere Ansprechpersonen",
+    text: "Geschäftsführung und Personalabteilung erhalten je einen eigenen Zugang, ganz ohne Passwort.",
+  },
+  {
+    icon: ShieldCheck,
+    titel: "Datenschutz für Ihr Team",
+    text: "Sie sehen nur, was für den Antrag nötig ist. Fehlzeiten und Schriftwechsel der Person bleiben vertraulich.",
+  },
+];
+
+const faqs = [
+  {
+    q: "Wie viel Förderung erhalten Arbeitgeber beim QCG?",
+    a: "Die Förderung richtet sich nach der Betriebsgröße (§ 82 SGB III): In Betrieben mit weniger als 50 Beschäftigten können die Lehrgangskosten vollständig übernommen werden, bei 50 bis 499 Beschäftigten bis zu 50 % und ab 500 Beschäftigten bis zu 25 %. Dazu kann ein Zuschuss zum Arbeitsentgelt von 75 %, 50 % oder 25 % kommen. Über die Förderung entscheidet die Agentur für Arbeit.",
+  },
+  {
+    q: "Bekommen wir als Arbeitgeber eine Rechnung?",
+    a: "Bei bewilligter Förderung rechnen wir die bewilligten Lehrgangskosten monatlich direkt mit der Agentur für Arbeit ab; Ihr Unternehmen erhält dafür keine Rechnung. Eine Rechnung bekommen Sie nur für einen Anteil, den die Agentur nach ihrem Bescheid nicht übernimmt, oder wenn Sie die Weiterbildung ohne Förderung durchführen möchten.",
+  },
+  {
+    q: "Was passiert, wenn die Agentur den Antrag nicht bewilligt?",
+    a: "Die Kostenübernahme Ihres Unternehmens wird erst mit der Bewilligung wirksam. Bewilligt die Agentur nicht, entscheiden Sie frei, ob die Weiterbildung auf eigene Rechnung stattfinden soll.",
+  },
+  {
+    q: "Gilt das QCG auch für Minijobs oder Teilzeitkräfte?",
+    a: "Teilzeitkräfte können gefördert werden, wenn sie sozialversicherungspflichtig beschäftigt sind. Geringfügig Beschäftigte (Minijobs) sind grundsätzlich ausgeschlossen.",
+  },
+  {
+    q: "Muss die Mitarbeiterin oder der Mitarbeiter zustimmen?",
+    a: "Ja. Arbeitgeber und Beschäftigte müssen sich einig sein; die Weiterbildung kann nicht einseitig angeordnet werden. Den Teilnehmervertrag schließt die teilnehmende Person selbst mit uns.",
+  },
+  {
+    q: "Kann die Weiterbildung auch in der Freizeit stattfinden?",
+    a: "Das ist möglich, wenn Arbeitgeber und Beschäftigte das gemeinsam so vereinbaren. Ein Zuschuss zum Arbeitsentgelt kommt nur für Zeiten in Betracht, in denen wegen der Weiterbildung nicht gearbeitet wird.",
+  },
+  {
+    q: "Wie lange dauert die Entscheidung der Agentur für Arbeit?",
+    a: "Das ist je nach Agentur unterschiedlich; rechnen Sie mit einigen Wochen. Stellen Sie den Antrag deshalb frühzeitig, in jedem Fall bevor die Weiterbildung beginnt.",
+  },
+  {
+    q: "Können mehrere Beschäftigte gleichzeitig gefördert werden?",
+    a: "Ja, es gibt keine Begrenzung auf eine Person. Die Agentur prüft die Voraussetzungen für jede Person einzeln. In Ihrem Unternehmensbereich sehen Sie alle angemeldeten Personen nebeneinander.",
   },
 ];
 
@@ -145,48 +250,11 @@ const faqJsonLd = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
   "@id": "https://www.fdm-group.de/qcg/#faq",
-  mainEntity: [
-    {
-      "@type": "Question",
-      name: "Gilt das QCG auch für Mini-Jobber oder Teilzeitkräfte?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Teilzeitkräfte können gefördert werden, wenn sie sozialversicherungspflichtig beschäftigt sind. Geringfügig Beschäftigte (Minijobs) sind grundsätzlich ausgeschlossen.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "Wie viel Förderung erhalten Arbeitgeber beim QCG?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Die Förderung richtet sich nach der Betriebsgröße (§ 82 SGB III): In Betrieben mit weniger als 50 Beschäftigten können die Lehrgangskosten vollständig übernommen werden, bei 50 bis 499 Beschäftigten bis zu 50 % und ab 500 Beschäftigten bis zu 25 %. Dazu kann ein Zuschuss zum Arbeitsentgelt von 75 %, 50 % oder 25 % kommen. Über die Förderung entscheidet die Agentur für Arbeit.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "Muss der Mitarbeiter der Weiterbildung zustimmen?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Ja – Arbeitgeber und Arbeitnehmer müssen sich einigen. Der Kurs kann nicht einseitig vom Arbeitgeber angeordnet werden. Eine gemeinsame Vereinbarung ist Voraussetzung für den Förderantrag.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "Wie lange dauert die Bewilligung durch die Agentur für Arbeit?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Erfahrungsgemäß dauert die Bearbeitung zwei bis vier Wochen. Es empfiehlt sich, den Antrag mindestens vier Wochen vor dem gewünschten Starttermin zu stellen.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "Können auch mehrere Mitarbeiter gleichzeitig gefördert werden?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Ja – es gibt keine Begrenzung auf eine Person. Mehrere Mitarbeitende eines Unternehmens können gleichzeitig gefördert werden, sofern die jeweiligen Voraussetzungen vorliegen.",
-      },
-    },
-  ],
+  mainEntity: faqs.map((f) => ({
+    "@type": "Question",
+    name: f.q,
+    acceptedAnswer: { "@type": "Answer", text: f.a },
+  })),
 };
 
 const serviceJsonLd = {
@@ -195,7 +263,7 @@ const serviceJsonLd = {
   "@id": "https://www.fdm-group.de/qcg/#service",
   name: "QCG-Förderberatung – Qualifizierungschancengesetz",
   description:
-    "FDM GmbH berät Arbeitgeber und Arbeitnehmer zur Förderung nach dem Qualifizierungschancengesetz (§82 SGB III) und liefert die Unterlagen für den Antrag des Arbeitgebers.",
+    "FDM GmbH berät Arbeitgeber und Arbeitnehmer zur Förderung nach dem Qualifizierungschancengesetz (§ 82 SGB III) und liefert die Unterlagen für den Antrag des Arbeitgebers.",
   provider: { "@id": "https://www.fdm-group.de/#organization" },
   serviceType: "Weiterbildungsförderung",
   areaServed: {
@@ -237,18 +305,19 @@ export default function QcgPage() {
                   style={{ background: "rgba(255,255,255,0.1)", color: "#bae6fd" }}
                 >
                   <Award size={14} />
-                  Gefördert nach §82 SGB III
+                  Förderung nach § 82 SGB III
                 </div>
                 <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight mb-6">
                   Qualifizierungs&shy;chancengesetz
                   <span className="block text-2xl md:text-3xl lg:text-4xl mt-2 font-semibold" style={{ color: "#51ade5" }}>
-                    Weiterbildung für Beschäftigte – staatlich gefördert
+                    Weiterbildung für Beschäftigte, Förderung durch die Agentur für Arbeit möglich
                   </span>
                 </h1>
                 <p className="text-lg leading-relaxed mb-8 max-w-2xl" style={{ color: "#cbd5e1" }}>
                   Das Qualifizierungschancengesetz (QCG) ermöglicht es Unternehmen,
                   ihre Mitarbeiterinnen und Mitarbeiter weiterzubilden – die Agentur
-                  für Arbeit kann einen großen Teil der Kosten übernehmen.
+                  für Arbeit kann einen großen Teil der Kosten übernehmen und
+                  rechnet bewilligte Lehrgangskosten direkt mit uns ab.
                   Die FDM GmbH ist als Bildungsträger nach AZAV zugelassen.
                 </p>
                 <div className="flex flex-col sm:flex-row gap-3">
@@ -279,8 +348,8 @@ export default function QcgPage() {
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
             {[
               { value: "bis 100 %", label: "der Lehrgangskosten in Betrieben unter 50 Beschäftigten" },
-              { value: "§82 SGB III", label: "Rechtsgrundlage" },
-              { value: "AZAV", label: "FDM GmbH zertifiziert" },
+              { value: "§ 82 SGB III", label: "Rechtsgrundlage" },
+              { value: "direkt", label: "Abrechnung bewilligter Lehrgangskosten mit der Agentur" },
               { value: "online", label: "Live im virtuellen Klassenzimmer" },
             ].map((s) => (
               <div
@@ -320,7 +389,7 @@ export default function QcgPage() {
               </p>
               <p className="text-slate-600 leading-relaxed mb-4">
                 Finanziert wird die Förderung über die <strong>Agentur für Arbeit</strong>
-                {" "}(§82 SGB III). Je nach Unternehmensgröße und Beschäftigtengruppe
+                {" "}(§ 82 SGB III). Je nach Unternehmensgröße und Beschäftigtengruppe
                 kann die Agentur einen erheblichen Teil der Weiterbildungskosten
                 übernehmen und einen Zuschuss zum Arbeitsentgelt während der
                 Maßnahme zahlen. Über die Förderung entscheidet die Agentur für Arbeit.
@@ -342,7 +411,7 @@ export default function QcgPage() {
                   "Arbeitnehmer ist sozialversicherungspflichtig beschäftigt",
                   "Arbeitgeber beantragt die Förderung bei der zuständigen Agentur für Arbeit",
                   "Die Weiterbildung findet bei einem zugelassenen Bildungsträger statt (AZAV-Zertifikat erforderlich)",
-                  "Der Kurs ist für die berufliche Entwicklung relevant",
+                  "Die Weiterbildung umfasst mehr als 120 Stunden und geht über eine kurze Anpassung am Arbeitsplatz hinaus",
                   "Keine Altersgrenze – auch ältere Beschäftigte sind förderfähig",
                 ].map((item) => (
                   <li key={item} className="flex items-start gap-2.5 text-sm">
@@ -605,6 +674,88 @@ export default function QcgPage() {
         </div>
       </section>
 
+      {/* Wer zahlt was */}
+      <section id="abrechnung" className="scroll-mt-24 py-16 bg-slate-50">
+        <div className="max-w-5xl mx-auto px-6">
+          <div className="text-center mb-10">
+            <h2 className="text-3xl md:text-4xl font-bold mb-4" style={{ color: "#1e293b" }}>
+              Wer zahlt was?
+            </h2>
+            <p className="text-slate-600 max-w-2xl mx-auto">
+              Ob mit oder ohne Förderung: Sie wissen vorher, was auf Ihr Unternehmen zukommt. Ihre Kostenübernahme
+              wird erst wirksam, wenn die Agentur für Arbeit bewilligt hat oder Sie sich ausdrücklich für die
+              Weiterbildung ohne Förderung entscheiden.
+            </p>
+          </div>
+          <div className="grid md:grid-cols-2 gap-6">
+            {zahlwege.map(({ icon: Icon, titel, farbe, grund, rand, punkte }) => (
+              <div key={titel} className="rounded-3xl border-2 p-7" style={{ background: grund, borderColor: rand }}>
+                <div className="flex items-center gap-3 mb-5">
+                  <div className="w-11 h-11 rounded-xl flex items-center justify-center bg-white">
+                    <Icon size={20} style={{ color: farbe }} aria-hidden="true" />
+                  </div>
+                  <h3 className="text-lg font-bold" style={{ color: "#1e293b" }}>
+                    {titel}
+                  </h3>
+                </div>
+                <ul className="space-y-3">
+                  {punkte.map((p) => (
+                    <li key={p} className="flex items-start gap-2.5 text-sm text-slate-700">
+                      <CheckCircle size={16} className="flex-shrink-0 mt-0.5" style={{ color: farbe }} aria-hidden="true" />
+                      <span>{p}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+          <p className="mt-6 text-center text-xs text-slate-500">
+            Ob und in welcher Höhe gefördert wird, entscheidet allein die Agentur für Arbeit.
+          </p>
+        </div>
+      </section>
+
+      {/* Unternehmensbereich */}
+      <section id="unternehmensbereich" className="scroll-mt-24 py-16 bg-white">
+        <div className="max-w-6xl mx-auto px-6">
+          <div className="rounded-3xl p-8 md:p-12 text-white" style={{ background: "linear-gradient(135deg, #1e293b, #2c3892)" }}>
+            <div className="max-w-2xl mb-10">
+              <div
+                className="inline-flex items-center gap-2 text-sm font-medium px-4 py-1.5 rounded-full mb-5 border border-white/20"
+                style={{ background: "rgba(255,255,255,0.1)", color: "#bae6fd" }}
+              >
+                <LayoutDashboard size={14} aria-hidden="true" />
+                Für Geschäftsführung und Personalabteilung
+              </div>
+              <h2 className="text-3xl md:text-4xl font-bold mb-4">Ihr Unternehmensbereich</h2>
+              <p className="leading-relaxed" style={{ color: "#cbd5e1" }}>
+                Vom Angebot bis zum Bescheid läuft alles über einen eigenen Bereich für Ihr Unternehmen. Sie müssen
+                nichts ausdrucken, nichts per Post schicken und nicht nachfragen, wo der Vorgang steht.
+              </p>
+            </div>
+            <ul className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+              {bereich.map(({ icon: Icon, titel, text }) => (
+                <li
+                  key={titel}
+                  className="rounded-2xl p-5 border border-white/15"
+                  style={{ background: "rgba(255,255,255,0.07)" }}
+                >
+                  <Icon size={20} style={{ color: "#51ade5" }} aria-hidden="true" />
+                  <h3 className="font-semibold mt-3 mb-1.5">{titel}</h3>
+                  <p className="text-sm leading-relaxed" style={{ color: "#cbd5e1" }}>
+                    {text}
+                  </p>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-8 text-sm" style={{ color: "#94a3b8" }}>
+              Den Antrag selbst stellen Sie bei Ihrer Agentur für Arbeit; alles, was Sie dafür von uns brauchen, liegt
+              in Ihrem Bereich bereit. Ihre Beschäftigten haben einen eigenen, persönlichen Bereich.
+            </p>
+          </div>
+        </div>
+      </section>
+
       {/* FAQ */}
       <section className="py-16 bg-slate-50">
         <div className="max-w-3xl mx-auto px-6">
@@ -612,28 +763,7 @@ export default function QcgPage() {
             Häufige Fragen zum QCG
           </h2>
           <div className="space-y-4">
-            {[
-              {
-                q: "Gilt das QCG auch für Mini-Jobber oder Teilzeitkräfte?",
-                a: "Teilzeitkräfte können gefördert werden, wenn sie sozialversicherungspflichtig beschäftigt sind. Geringfügig Beschäftigte (Minijobs) sind grundsätzlich ausgeschlossen.",
-              },
-              {
-                q: "Muss der Mitarbeiter der Weiterbildung zustimmen?",
-                a: "Ja – Arbeitgeber und Arbeitnehmer müssen sich einigen. Der Kurs kann nicht einseitig vom Arbeitgeber angeordnet werden. Eine gemeinsame Vereinbarung ist Voraussetzung für den Förderantrag.",
-              },
-              {
-                q: "Kann die Weiterbildung auch in der Freizeit stattfinden?",
-                a: "Das ist möglich, wenn Arbeitgeber und Arbeitnehmer das gemeinsam so vereinbaren. Die Förderung ist nicht zwingend an eine Freistellung gebunden.",
-              },
-              {
-                q: "Wie lange dauert die Bewilligung durch die Agentur für Arbeit?",
-                a: "Erfahrungsgemäß dauert die Bearbeitung zwei bis vier Wochen. Wir empfehlen, den Antrag mindestens vier Wochen vor dem gewünschten Starttermin zu stellen.",
-              },
-              {
-                q: "Können auch mehrere Mitarbeiter gleichzeitig gefördert werden?",
-                a: "Ja – es gibt keine Begrenzung auf eine Person. Mehrere Mitarbeitende eines Unternehmens können gleichzeitig gefördert werden, sofern die jeweiligen Voraussetzungen vorliegen.",
-              },
-            ].map((faq, i) => (
+            {faqs.map((faq, i) => (
               <div
                 key={i}
                 className="rounded-2xl border border-slate-200 bg-white overflow-hidden"
@@ -664,8 +794,8 @@ export default function QcgPage() {
       />
 
       <BeratungCta
-        titel="Jetzt Förderung prüfen lassen"
-        text="Wir prüfen kostenlos, ob Ihr Unternehmen und Ihre Mitarbeitenden die Voraussetzungen für das Qualifizierungschancengesetz erfüllen."
+        titel="Förderung für Ihr Team klären"
+        text="Wir klären mit Ihnen kostenlos, ob die Förderung nach dem Qualifizierungschancengesetz für Ihr Unternehmen in Frage kommt, und bereiten Ihren Antrag mit Ihnen vor."
       />
     </>
   );

@@ -38,7 +38,7 @@ const onlineMarketingExperte: Kursdetails = {
     { titel: "Abschlussprojekt: Umsetzung einer Marketingstrategie", text: "Erarbeitung eines Marketingkonzepts als Projektarbeit, Zusammenfassung aller Themen, Abschlusstest und Feedback." },
   ],
   zielgruppe: [
-    "Arbeitssuchende und Arbeitslose, die eine neue berufliche Perspektive suchen",
+    "Arbeitsuchende und Arbeitslose, die eine neue berufliche Perspektive suchen",
     "Quereinsteiger aus anderen Berufsfeldern mit Interesse an digitalem Marketing",
     "Berufsrückkehrer nach Elternzeit oder längerer Auszeit",
     "Personen, die ihre vorhandenen Marketing-Kenntnisse erweitern möchten",

@@ -18,9 +18,9 @@ const foerderungLinks = [
   {
     href: "/azav",
     label: "Bildungsgutschein",
-    desc: "So funktioniert die Förderung für Arbeitssuchende",
+    desc: "So funktioniert die Förderung für Arbeitsuchende",
     icon: Award,
-    badge: "Arbeitssuchende",
+    badge: "Arbeitsuchende",
     badgeColor: "#3f74bc",
     badgeBg: "#eff6ff",
   },
@@ -185,6 +185,12 @@ export default function Header() {
         </ul>
 
         <div className="hidden xl:flex items-center gap-3">
+          <a
+            href="https://portal.fdm-akademie.de/portal"
+            className="px-3 py-2 text-sm font-semibold text-[#2c3892] whitespace-nowrap hover:underline"
+          >
+            Mein Bereich
+          </a>
           <Link
             href="/weiterbildung#beratung"
             className="px-4 py-2 text-sm font-semibold text-white bg-[#3f74bc] rounded-lg whitespace-nowrap hover:bg-[#2c3892] transition-colors"
@@ -291,8 +297,14 @@ export default function Header() {
             >
               Online-Kurse auf alvatar.de
             </a>
+            <a
+              href="https://portal.fdm-akademie.de/portal"
+              className="text-center px-4 py-2.5 text-sm font-semibold text-[#2c3892] border border-slate-300 rounded-lg"
+            >
+              Mein Bereich (Anmeldung)
+            </a>
             <Link
-              href="/kontakt"
+              href="/weiterbildung#beratung"
               className="text-center px-4 py-2.5 text-sm font-semibold text-white bg-[#3f74bc] rounded-lg"
               onClick={() => setMobileOpen(false)}
             >

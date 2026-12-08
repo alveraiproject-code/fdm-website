@@ -73,7 +73,7 @@ const usps = [
 const schritte = [
   { titel: "Beratung", text: "Sie schildern uns Ihr Ziel. Wir empfehlen passende Weiterbildungen, kostenlos und unverbindlich." },
   { titel: "Förderung klären", text: "Wir bereiten mit Ihnen das Gespräch mit Agentur für Arbeit, Jobcenter oder Arbeitgeber vor." },
-  { titel: "Anmeldung & Start", text: "Sobald die Finanzierung steht, melden Sie sich an und starten online." },
+  { titel: "Anmeldung & Start", text: "Sobald die Finanzierung steht, unterschreiben Sie Ihren Vertrag online und starten im virtuellen Klassenzimmer." },
   { titel: "Abschluss", text: "Sie schließen mit einem Zertifikat ab und gehen den nächsten beruflichen Schritt." },
 ];
 
@@ -334,6 +334,10 @@ export default async function Home() {
               , die Förderung für Beschäftigte unter{" "}
               <Link href="/qcg" className="font-semibold text-[#3f74bc] underline">
                 Qualifizierungschancengesetz
+              </Link>
+              . Alle Schritte im Einzelnen zeigt die Seite{" "}
+              <Link href="/ablauf" className="font-semibold text-[#3f74bc] underline">
+                So läuft es ab
               </Link>
               .
             </p>
