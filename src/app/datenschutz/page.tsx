@@ -238,7 +238,10 @@ export default function DatenschutzPage() {
               eigenen Zugang zum Portal erhalten. Wir geben Ihre Anmeldung
               dafür einzeln frei. Ihr Arbeitgeber sieht dann Ihren Namen, die
               Weiterbildung, den Zeitraum, den Stand der Anmeldung und das
-              Angebot mit den Kosten, das er für seinen Antrag benötigt. Er
+              Angebot mit den Kosten und den Unterlagen, die er für seinen
+              Antrag benötigt. Die vorbereiteten Formulare der Agentur für
+              Arbeit enthalten die dafür nötigen Angaben zu Ihrer Person
+              (Geburtsdatum, Anschrift, E-Mail-Adresse, Kundennummer). Er
               sieht nicht Ihre Fehlzeiten, Ihren Schriftwechsel mit uns oder
               Ihren Aufnahmebogen. Die Ansprechperson des Arbeitgebers kann
               uns dort den Bescheid des Kostenträgers und Nachrichten senden;

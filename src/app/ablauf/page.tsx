@@ -65,7 +65,7 @@ const schritte: Schritt[] = [
   },
   {
     titel: "Sie laden Ihren Bildungsgutschein hoch",
-    text: "Haben Sie einen Bildungsgutschein erhalten, fotografieren Sie alle Seiten mit dem Handy oder laden Sie die Datei hoch. Das Original behalten Sie. Den Teil für den Bildungsträger füllen wir aus und senden ihn an die zuständige Stelle.",
+    text: "Haben Sie einen Bildungsgutschein erhalten, fotografieren Sie alle Seiten mit dem Handy oder laden Sie die Datei hoch. Das Original behalten Sie. Den Teil für den Bildungsträger füllen wir aus und stimmen alles Weitere mit der zuständigen Stelle ab.",
     punkte: [
       "Sie müssen nichts ausdrucken und nichts per Post schicken.",
       "Sie sehen sofort, dass Ihr Gutschein bei uns angekommen ist.",
@@ -125,7 +125,7 @@ const zusagen = [
   {
     icon: ShieldCheck,
     titel: "Nur Sie sehen Ihre Daten",
-    text: "Ihr Bereich ist persönlich. Ein Arbeitgeber sieht nur, was für eine geförderte Weiterbildung seiner Beschäftigten einzeln freigegeben wurde.",
+    text: "Ihr Bereich ist persönlich. Ein Arbeitgeber sieht nur, was für eine geförderte Weiterbildung seiner Beschäftigten mit deren Einverständnis einzeln freigegeben wurde.",
   },
 ];
 

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { CheckCircle, Send } from "lucide-react";
 import { track } from "@vercel/analytics";
 import { CRM_URL } from "@/lib/katalog";
@@ -22,6 +22,12 @@ const GUTSCHEIN: [string, string][] = [
   ["Weiß nicht, ob ein Bildungsgutschein in Frage kommt", "Weiß ich nicht"],
 ];
 
+const BETRIEB: [string, string][] = [
+  ["bis49", "Unter 50 Beschäftigte"],
+  ["bis499", "50 bis 499 Beschäftigte"],
+  ["ab500", "500 Beschäftigte und mehr"],
+];
+
 const feld =
   "w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-base text-slate-900 outline-none sm:text-sm focus:border-[#3f74bc] focus:ring-2 focus:ring-[#3f74bc]/20";
 const beschriftung = "mb-1 block text-xs font-medium text-slate-600";
@@ -39,6 +45,15 @@ export default function AnfrageFormular({
   const geladen = useRef(0);
   const [stand, setStand] = useState<"offen" | "sendet" | "gesendet">("offen");
   const [fehler, setFehler] = useState<string | null>(null);
+  // Arbeitgeber fragen für ihre Beschäftigten an: andere Felder, und im CRM übernimmt die Beratung persönlich.
+  // Links wie /weiterbildung?als=arbeitgeber#beratung öffnen das Formular gleich für Arbeitgeber.
+  const vorgabe = useSyncExternalStore(
+    () => () => {},
+    () => new URLSearchParams(window.location.search).get("als") === "arbeitgeber",
+    () => false,
+  );
+  const [wahl, setArbeitgeber] = useState<boolean | null>(null);
+  const arbeitgeber = wahl ?? vorgabe;
 
   useEffect(() => {
     geladen.current = Date.now();
@@ -65,6 +80,9 @@ export default function AnfrageFormular({
           plz: text("plz"),
           ort: text("ort"),
           beschaeftigungsstatus: text("beschaeftigungsstatus"),
+          firma: text("firma"),
+          betriebsgroesse: text("betriebsgroesse"),
+          anzahl: text("anzahl"),
           nachricht,
           zusatz_b7: text("zusatz_b7"),
           einwilligung: f.get("einwilligung") === "on",
@@ -95,7 +113,8 @@ export default function AnfrageFormular({
         <CheckCircle className="mx-auto mb-3 h-10 w-10 text-green-600" aria-hidden="true" />
         <h3 className="text-xl font-bold text-slate-900">Vielen Dank für Ihre Anfrage</h3>
         <p className="mt-2 text-sm text-slate-600">
-          Ihre Nachricht ist bei uns angekommen. Wir melden uns innerhalb von zwei Werktagen bei Ihnen.
+          Ihre Nachricht ist bei uns angekommen. Sie erhalten gleich eine Bestätigung per E-Mail; sehen Sie bitte auch
+          im Spam-Ordner nach. Wir melden uns innerhalb von zwei Werktagen bei Ihnen.
         </p>
       </div>
     );
@@ -121,7 +140,59 @@ export default function AnfrageFormular({
           {fehler}
         </p>
       )}
+      <fieldset>
+        <legend className={beschriftung}>Ich frage an</legend>
+        <div className="grid gap-2 sm:grid-cols-2">
+          {(
+            [
+              [false, "für mich selbst"],
+              [true, "als Arbeitgeber für Beschäftigte"],
+            ] as const
+          ).map(([wert, name]) => (
+            <label
+              key={name}
+              className={`flex cursor-pointer items-center gap-2 rounded-lg border px-3 py-2.5 text-sm ${
+                arbeitgeber === wert ? "border-[#3f74bc] bg-blue-50 text-slate-900" : "border-slate-300 text-slate-700"
+              }`}
+            >
+              <input
+                type="radio"
+                name="als"
+                value={wert ? "arbeitgeber" : "selbst"}
+                checked={arbeitgeber === wert}
+                onChange={() => setArbeitgeber(wert)}
+                className="h-4 w-4 accent-[#2c3892]"
+              />
+              {name}
+            </label>
+          ))}
+        </div>
+      </fieldset>
       <div className="grid gap-3 sm:grid-cols-2">
+        {arbeitgeber && (
+          <>
+            <label className="sm:col-span-2">
+              <span className={beschriftung}>Unternehmen *</span>
+              <input name="firma" required className={feld} autoComplete="organization" maxLength={160} />
+            </label>
+            <label>
+              <span className={beschriftung}>Betriebsgröße</span>
+              <select name="betriebsgroesse" className={feld} defaultValue="">
+                <option value="">– bitte wählen –</option>
+                {BETRIEB.map(([wert, name]) => (
+                  <option key={wert} value={wert}>
+                    {name}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label>
+              <span className={beschriftung}>Anzahl der Teilnehmenden</span>
+              <input name="anzahl" type="number" min={1} max={999} inputMode="numeric" className={feld} />
+            </label>
+            <p className="text-xs font-medium text-slate-600 sm:col-span-2">Ihre Ansprechperson</p>
+          </>
+        )}
         <label>
           <span className={beschriftung}>Anrede *</span>
           <select name="anrede" required className={feld} defaultValue="">
@@ -152,13 +223,15 @@ export default function AnfrageFormular({
         <div className="grid grid-cols-3 gap-3">
           <label>
             <span className={beschriftung}>PLZ</span>
-            <input name="plz" className={feld} autoComplete="postal-code" maxLength={10} />
+            <input name="plz" className={feld} autoComplete="postal-code" inputMode="numeric" maxLength={10} />
           </label>
           <label className="col-span-2">
             <span className={beschriftung}>Ort</span>
             <input name="ort" className={feld} autoComplete="address-level2" maxLength={100} />
           </label>
         </div>
+        {!arbeitgeber && (
+          <>
         <label className="sm:col-span-2">
           <span className={beschriftung}>Ihre aktuelle Situation</span>
           <select name="beschaeftigungsstatus" className={feld} defaultValue="">
@@ -181,6 +254,8 @@ export default function AnfrageFormular({
             ))}
           </select>
         </label>
+          </>
+        )}
         <label className="sm:col-span-2">
           <span className={beschriftung}>Ihre Nachricht</span>
           <textarea
@@ -188,7 +263,11 @@ export default function AnfrageFormular({
             rows={4}
             maxLength={2900}
             className={feld}
-            placeholder="Was möchten Sie lernen oder erreichen? Gibt es einen Wunschtermin?"
+            placeholder={
+              arbeitgeber
+                ? "Für welche Tätigkeiten oder Themen suchen Sie eine Weiterbildung? Gibt es einen Wunschtermin?"
+                : "Was möchten Sie lernen oder erreichen? Gibt es einen Wunschtermin?"
+            }
           />
         </label>
       </div>

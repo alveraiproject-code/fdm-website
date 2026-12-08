@@ -14,6 +14,8 @@ import {
   Clock,
   ChevronRight,
   Info,
+  FileText,
+  PenLine,
 } from "lucide-react";
 import BeratungCta from "@/components/BeratungCta";
 import FoerderCheckAbschnitt from "@/components/FoerderCheckAbschnitt";
@@ -67,8 +69,8 @@ const employerBenefits = [
   },
   {
     icon: ShieldCheck,
-    title: "Kein Verwaltungsaufwand",
-    desc: "Wir begleiten Sie durch den Antragsprozess bei der Agentur für Arbeit – von der Beratung bis zur Einreichung.",
+    title: "Wenig Aufwand für Sie",
+    desc: "Wir liefern das Angebot, die Angaben zur Maßnahme und vorbereitete Bescheinigungen. Den Antrag stellen Sie bei Ihrer Agentur für Arbeit; wir sagen Ihnen, was dazugehört.",
   },
   {
     icon: Clock,
@@ -80,8 +82,8 @@ const employerBenefits = [
 const employeeBenefits = [
   {
     icon: UserCheck,
-    title: "Weiterbildung ohne Einkommensverlust",
-    desc: "Ihr Gehalt läuft während der Weiterbildung weiter – Ihr Arbeitgeber erhält auf Antrag Unterstützung von der Agentur für Arbeit.",
+    title: "Weiterbildung im laufenden Arbeitsverhältnis",
+    desc: "Sie bleiben beschäftigt. Ihr Arbeitgeber kann bei der Agentur für Arbeit einen Zuschuss zum Arbeitsentgelt beantragen.",
   },
   {
     icon: TrendingUp,
@@ -104,25 +106,37 @@ const steps = [
   {
     step: "1",
     title: "Kostenlose Beratung",
-    desc: "Wir erklären, ob Ihr Unternehmen und Ihr Mitarbeiter die Voraussetzungen erfüllen – kostenlos und unverbindlich.",
+    desc: "Wir klären mit Ihnen, welche Weiterbildung zu Ihren Beschäftigten passt und worauf die Agentur für Arbeit bei der Förderung achtet – kostenlos und unverbindlich.",
     icon: Phone,
   },
   {
     step: "2",
-    title: "Antrag bei der Agentur für Arbeit",
-    desc: "Der Arbeitgeber stellt den Antrag bei der zuständigen Agentur für Arbeit. Wir stellen alle notwendigen Unterlagen bereit.",
-    icon: Building2,
+    title: "Angebot und Unterlagen",
+    desc: "Sie erhalten je Person ein Angebot mit den Angaben zur Maßnahme und den vorbereiteten Bescheinigungen für Ihren Antrag, auf Wunsch in einem eigenen Unternehmensbereich.",
+    icon: FileText,
   },
   {
     step: "3",
-    title: "Bewilligung & Kursstart",
-    desc: "Nach Bewilligung kann die Weiterbildung beginnen. Ein laufender Einstieg ist möglich – kein fixer Starttermin nötig.",
-    icon: Award,
+    title: "Antrag bei der Agentur für Arbeit",
+    desc: "Sie stellen den Antrag als Arbeitgeber, bevor die Weiterbildung beginnt. Was Sie selbst ergänzen, steht im Angebot.",
+    icon: Building2,
   },
   {
     step: "4",
-    title: "Abschluss & Abrechnung",
-    desc: "Nach erfolgreichem Abschluss erhält Ihr Mitarbeiter das Zertifikat. Die Fördergelder werden direkt mit der Agentur abgerechnet.",
+    title: "Entscheidung der Agentur",
+    desc: "Über die Förderung entscheidet die Agentur für Arbeit. Den Bescheid senden Sie uns oder laden ihn in Ihrem Unternehmensbereich hoch.",
+    icon: Award,
+  },
+  {
+    step: "5",
+    title: "Vertrag und Start",
+    desc: "Den Teilnehmervertrag schließen wir mit der teilnehmenden Person. Danach steht der Starttermin fest, und wir melden uns mit allem für den ersten Tag.",
+    icon: PenLine,
+  },
+  {
+    step: "6",
+    title: "Abschluss",
+    desc: "Nach dem erfolgreichen Abschluss erhält Ihre Mitarbeiterin oder Ihr Mitarbeiter das Zertifikat. Die Agentur zahlt bewilligte Zuschüsse nach ihrem Bescheid aus.",
     icon: CheckCircle,
   },
 ];
@@ -181,7 +195,7 @@ const serviceJsonLd = {
   "@id": "https://www.fdm-group.de/qcg/#service",
   name: "QCG-Förderberatung – Qualifizierungschancengesetz",
   description:
-    "FDM GmbH berät Arbeitgeber und Arbeitnehmer zur Förderung nach dem Qualifizierungschancengesetz (§82 SGB III). Wir begleiten den kompletten Antragsprozess.",
+    "FDM GmbH berät Arbeitgeber und Arbeitnehmer zur Förderung nach dem Qualifizierungschancengesetz (§82 SGB III) und liefert die Unterlagen für den Antrag des Arbeitgebers.",
   provider: { "@id": "https://www.fdm-group.de/#organization" },
   serviceType: "Weiterbildungsförderung",
   areaServed: {
@@ -233,13 +247,13 @@ export default function QcgPage() {
                 </h1>
                 <p className="text-lg leading-relaxed mb-8 max-w-2xl" style={{ color: "#cbd5e1" }}>
                   Das Qualifizierungschancengesetz (QCG) ermöglicht es Unternehmen,
-                  ihre Mitarbeiterinnen und Mitarbeiter weiterzubilden – bei einem
-                  Großteil der Kosten springt die Agentur für Arbeit ein.
-                  Als AZAV-zertifizierter Bildungsträger ist FDM GmbH direkt anerkannt.
+                  ihre Mitarbeiterinnen und Mitarbeiter weiterzubilden – die Agentur
+                  für Arbeit kann einen großen Teil der Kosten übernehmen.
+                  Die FDM GmbH ist als Bildungsträger nach AZAV zugelassen.
                 </p>
                 <div className="flex flex-col sm:flex-row gap-3">
                   <Link
-                    href="/weiterbildung#beratung"
+                    href="/weiterbildung?als=arbeitgeber#beratung"
                     className="inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-white font-semibold rounded-xl hover:bg-slate-100 transition-colors"
                     style={{ color: "#2c3892" }}
                   >
@@ -267,7 +281,7 @@ export default function QcgPage() {
               { value: "bis 100 %", label: "der Lehrgangskosten in Betrieben unter 50 Beschäftigten" },
               { value: "§82 SGB III", label: "Rechtsgrundlage" },
               { value: "AZAV", label: "FDM GmbH zertifiziert" },
-              { value: "sofort", label: "Laufender Einstieg möglich" },
+              { value: "online", label: "Live im virtuellen Klassenzimmer" },
             ].map((s) => (
               <div
                 key={s.label}
@@ -307,8 +321,9 @@ export default function QcgPage() {
               <p className="text-slate-600 leading-relaxed mb-4">
                 Finanziert wird die Förderung über die <strong>Agentur für Arbeit</strong>
                 {" "}(§82 SGB III). Je nach Unternehmensgröße und Beschäftigtengruppe
-                übernimmt der Staat einen erheblichen Teil der Weiterbildungskosten
-                und ggf. auch Lohnkostenzuschüsse während der Maßnahme.
+                kann die Agentur einen erheblichen Teil der Weiterbildungskosten
+                übernehmen und einen Zuschuss zum Arbeitsentgelt während der
+                Maßnahme zahlen. Über die Förderung entscheidet die Agentur für Arbeit.
               </p>
               <p className="text-slate-600 leading-relaxed">
                 Besonders profitieren können Betriebe, deren Tätigkeitsprofile
@@ -343,7 +358,7 @@ export default function QcgPage() {
                 <p style={{ color: "#bae6fd" }} className="font-medium mb-1">Gut zu wissen:</p>
                 <p style={{ color: "#cbd5e1" }}>
                   FDM GmbH ist AZAV-zertifiziert (GZQ / DAkkS, Zertifikat-Nr. Z-000473-2)
-                  und damit offiziell als Träger für QCG-geförderte Maßnahmen anerkannt.
+                  und damit als Bildungsträger nach AZAV zugelassen.
                 </p>
               </div>
             </div>
@@ -438,7 +453,7 @@ export default function QcgPage() {
                   </div>
                 </div>
                 <p className="mt-3 text-sm" style={{ color: "#94a3b8" }}>
-                  Investieren Sie in Ihre Mitarbeitenden – der Staat trägt einen Großteil der Kosten.
+                  Investieren Sie in Ihre Mitarbeitenden – die Agentur für Arbeit kann einen Großteil der Kosten übernehmen.
                 </p>
               </div>
               <div className="p-8 bg-white">
@@ -459,7 +474,7 @@ export default function QcgPage() {
                   ))}
                 </div>
                 <Link
-                  href="/weiterbildung#beratung"
+                  href="/weiterbildung?als=arbeitgeber#beratung"
                   className="mt-7 w-full inline-flex items-center justify-center gap-2 px-5 py-3 text-sm font-semibold text-white rounded-xl hover:opacity-90 transition-opacity"
                   style={{ background: "linear-gradient(135deg, #2c3892, #3f74bc)" }}
                 >
@@ -555,9 +570,9 @@ export default function QcgPage() {
       <section className="py-16 bg-white">
         <div className="max-w-5xl mx-auto px-6">
           <h2 className="text-3xl font-bold text-center mb-12" style={{ color: "#1e293b" }}>
-            So beantragen Sie die QCG-Förderung
+            So läuft es für Ihr Unternehmen ab
           </h2>
-          <div className="grid md:grid-cols-4 gap-6">
+          <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-x-6 gap-y-10">
             {steps.map((s) => {
               const Icon = s.icon;
               return (
@@ -580,6 +595,13 @@ export default function QcgPage() {
               );
             })}
           </div>
+          <p className="mt-10 text-center text-sm text-slate-600">
+            Wie der Weg für die teilnehmende Person aussieht, zeigt die Seite{" "}
+            <Link href="/ablauf" className="font-semibold text-[#3f74bc] underline">
+              So läuft es ab
+            </Link>
+            .
+          </p>
         </div>
       </section>
 
