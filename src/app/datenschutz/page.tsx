@@ -160,6 +160,23 @@ export default function DatenschutzPage() {
               dass Unbefugte ihn nutzen, und löschen ihn zusammen mit Ihren
               übrigen Daten.
             </p>
+            <h3 className="font-semibold mb-1">Lebenslauf im Portal</h3>
+            <p className="mb-3">
+              Im Portal können Sie auf Wunsch einen Lebenslauf erstellen
+              lassen. Sie tragen dazu Ihren beruflichen Werdegang, Ihre
+              Ausbildung und Ihre Kenntnisse ein. Unser KI-Assistent ordnet
+              und formuliert diese Angaben mit Blick auf die gewählte
+              Weiterbildung; er fügt nichts hinzu, was Sie nicht angegeben
+              haben. Wir speichern Ihre Angaben und den daraus erstellten
+              Lebenslauf zu Ihrer Anfrage. Bitte tragen Sie keine Angaben zu
+              Gesundheit, Religion oder Familie ein. Den Lebenslauf sehen
+              zunächst nur Sie und unser Beratungsteam. Ihr Arbeitgeber
+              erhält ihn nur, wenn Sie ihn im Portal ausdrücklich für ihn
+              freigeben (Art. 6 Abs. 1 lit. a DSGVO); die Freigabe können Sie
+              dort jederzeit mit Wirkung für die Zukunft zurücknehmen. Im
+              Übrigen ist Rechtsgrundlage die Durchführung vorvertraglicher
+              Maßnahmen auf Ihre Anfrage (Art. 6 Abs. 1 lit. b DSGVO).
+            </p>
             <h3 className="font-semibold mb-1">Abwesenheiten und Nachweise</h3>
             <p className="mb-3">
               Melden Sie uns als Teilnehmerin oder Teilnehmer eine Abwesenheit
@@ -182,7 +199,8 @@ export default function DatenschutzPage() {
               Zur Unterstützung unserer Beratung setzen wir einen KI-Assistenten
               ein (Sprachmodell „Claude“ des Anbieters Anthropic). Er wertet den
               Inhalt Ihrer Anfrage, Ihrer Antworten und der von Ihnen gesandten
-              Unterlagen (zum Beispiel des Bildungsgutscheins) aus, schlägt passende
+              Unterlagen (zum Beispiel des Bildungsgutscheins oder eines Schreibens
+              der Agentur für Arbeit) aus, schlägt passende
               Kurse aus unserem Angebot vor und formuliert Antwortentwürfe.
               Einzelne Antworten, etwa Rückfragen zu Ihrem Anliegen, können
               automatisch versendet werden. Die erste E-Mail, die Sie auf
@@ -243,9 +261,21 @@ export default function DatenschutzPage() {
               Arbeit enthalten die dafür nötigen Angaben zu Ihrer Person
               (Geburtsdatum, Anschrift, E-Mail-Adresse, Kundennummer). Er
               sieht nicht Ihre Fehlzeiten, Ihren Schriftwechsel mit uns oder
-              Ihren Aufnahmebogen. Die Ansprechperson des Arbeitgebers kann
-              uns dort den Bescheid des Kostenträgers und Nachrichten senden;
-              wir speichern dazu ihren Namen und ihre E-Mail-Adresse.
+              Ihren Aufnahmebogen; Ihren Lebenslauf sieht er nur, wenn Sie
+              ihn selbst freigegeben haben. Der Arbeitgeber kann weitere
+              Ansprechpersonen seines Unternehmens benennen, die dieselbe
+              Sicht mit eigener E-Mail-Adresse erhalten. Die Ansprechpersonen
+              können uns dort Schreiben der Agentur für Arbeit (zum Beispiel
+              den Bescheid) und Nachrichten senden. Hochgeladene Schreiben
+              wertet unser KI-Assistent aus (Art des Schreibens, Zeitraum,
+              bewilligte Leistungen, Auflagen und Fristen), damit wir die
+              nächsten Schritte ohne Verzögerung einleiten können; das
+              Ergebnis prüft unser Beratungsteam. Bestätigt der Arbeitgeber
+              im Portal die Übernahme der Lehrgangskosten, speichern wir dazu
+              Namen, Funktion und E-Mail-Adresse der bestätigenden Person,
+              den Zeitpunkt, die IP-Adresse und den bestätigten Text als
+              Nachweis. Von den Ansprechpersonen speichern wir im Übrigen
+              Namen, E-Mail-Adresse und den Zeitpunkt der Anmeldungen.
               Rechtsgrundlage ist die Durchführung der Weiterbildung und der
               Förderung, an der Ihr Arbeitgeber beteiligt ist (Art. 6 Abs. 1
               lit. b und f DSGVO).
