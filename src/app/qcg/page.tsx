@@ -142,7 +142,7 @@ const steps = [
   {
     step: "6",
     title: "Abrechnung und Abschluss",
-    desc: "Bewilligte Lehrgangskosten rechnen wir monatlich direkt mit der Agentur für Arbeit ab. Nach dem erfolgreichen Abschluss erhält Ihre Mitarbeiterin oder Ihr Mitarbeiter das Zertifikat.",
+    desc: "Wer die Rechnung erhält und wann welcher Betrag fällig wird, klären wir vor Kursstart anhand des Förderbescheids. Nach dem erfolgreichen Abschluss erhält Ihre Mitarbeiterin oder Ihr Mitarbeiter das Zertifikat.",
     icon: CheckCircle,
   },
 ];
@@ -156,8 +156,8 @@ const zahlwege = [
     grund: "#f0fdf4",
     rand: "#bbf7d0",
     punkte: [
-      "Die bewilligten Lehrgangskosten rechnen wir monatlich direkt mit der Agentur für Arbeit ab.",
-      "Ihr Unternehmen erhält dafür keine Rechnung und muss nichts vorstrecken.",
+      "Beim Sammelantrag zahlt die Agentur für Arbeit die bewilligten Lehrgangskosten an Ihr Unternehmen; wir stellen sie Ihnen in Rechnung.",
+      "Bei einer Einzelförderung mit Bildungsgutschein kann die Agentur direkt an uns zahlen.",
       "Einen bewilligten Zuschuss zum Arbeitsentgelt zahlt die Agentur an Ihr Unternehmen.",
       "Übernimmt die Agentur nach ihrem Bescheid nur einen Teil, berechnen wir Ihnen allein den Rest, monatlich nachträglich.",
     ],
@@ -218,7 +218,7 @@ const faqs = [
   },
   {
     q: "Bekommen wir als Arbeitgeber eine Rechnung?",
-    a: "Bei bewilligter Förderung rechnen wir die bewilligten Lehrgangskosten monatlich direkt mit der Agentur für Arbeit ab; Ihr Unternehmen erhält dafür keine Rechnung. Eine Rechnung bekommen Sie nur für einen Anteil, den die Agentur nach ihrem Bescheid nicht übernimmt, oder wenn Sie die Weiterbildung ohne Förderung durchführen möchten.",
+    a: "Das hängt vom Förderweg ab. Beim Sammelantrag zahlt die Agentur für Arbeit die bewilligten Lehrgangskosten an Ihr Unternehmen; die Rechnung erhalten dann Sie. Bei einer Einzelförderung mit Bildungsgutschein kann die Agentur direkt an uns zahlen. Eine Rechnung bekommen Sie außerdem für einen Anteil, den die Agentur nach ihrem Bescheid nicht übernimmt, oder wenn Sie die Weiterbildung ohne Förderung durchführen möchten. Wer die Rechnung erhält und wann welcher Betrag fällig wird, klären wir vor Kursstart anhand des Förderbescheids.",
   },
   {
     q: "Was passiert, wenn die Agentur den Antrag nicht bewilligt?",
@@ -316,8 +316,7 @@ export default function QcgPage() {
                 <p className="text-lg leading-relaxed mb-8 max-w-2xl" style={{ color: "#cbd5e1" }}>
                   Das Qualifizierungschancengesetz (QCG) ermöglicht es Unternehmen,
                   ihre Mitarbeiterinnen und Mitarbeiter weiterzubilden – die Agentur
-                  für Arbeit kann einen großen Teil der Kosten übernehmen und
-                  rechnet bewilligte Lehrgangskosten direkt mit uns ab.
+                  für Arbeit kann einen großen Teil der Kosten übernehmen.
                   Die FDM GmbH ist als Bildungsträger nach AZAV zugelassen.
                 </p>
                 <div className="flex flex-col sm:flex-row gap-3">

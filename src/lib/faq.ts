@@ -81,13 +81,13 @@ export function fragen(z: { gesamt: number; vollzeit: number; teilzeit: number; 
       rubrik: "Förderung",
       frage: "Was kostet eine Weiterbildung bei der FDM Akademie?",
       antwort:
-        "Mit einem bewilligten Bildungsgutschein übernimmt die Agentur für Arbeit oder das Jobcenter die Lehrgangskosten der zugelassenen Weiterbildung. Bei einer Förderung über das Qualifizierungschancengesetz kann die Agentur für Arbeit die Lehrgangskosten je nach Betriebsgröße ganz oder teilweise übernehmen; bewilligte Lehrgangskosten rechnet die FDM Akademie direkt mit der Agentur ab. Welche Förderung für einen bestimmten Kurs in Frage kommt und was eine Teilnahme ohne Förderung kostet, klärt die FDM Akademie in der kostenlosen Beratung. Die Beratung selbst ist kostenlos und unverbindlich.",
+        "Mit einem bewilligten Bildungsgutschein übernimmt die Agentur für Arbeit oder das Jobcenter die Lehrgangskosten der zugelassenen Weiterbildung. Bei einer Förderung über das Qualifizierungschancengesetz kann die Agentur für Arbeit die Lehrgangskosten je nach Betriebsgröße ganz oder teilweise übernehmen. Welche Förderung für einen bestimmten Kurs in Frage kommt und was eine Teilnahme ohne Förderung kostet, klärt die FDM Akademie in der kostenlosen Beratung. Die Beratung selbst ist kostenlos und unverbindlich.",
     },
     {
       rubrik: "Förderung",
       frage: "Wie funktioniert die Förderung für Beschäftigte nach dem Qualifizierungschancengesetz?",
       antwort:
-        "Beim Qualifizierungschancengesetz beantragt der Arbeitgeber die Förderung bei der Agentur für Arbeit. Je nach Betriebsgröße kann die Agentur die Lehrgangskosten ganz oder teilweise übernehmen und dem Arbeitgeber einen Zuschuss zum Arbeitsentgelt während der Weiterbildung zahlen. Voraussetzung ist unter anderem, dass die Weiterbildung mehr als 120 Stunden dauert und bei einem zugelassenen Träger stattfindet. Bewilligte Lehrgangskosten rechnet die FDM Akademie monatlich direkt mit der Agentur ab; der Arbeitgeber erhält nur dann eine Rechnung, wenn die Agentur einen Teil nicht übernimmt oder die Weiterbildung ohne Förderung stattfinden soll. Den Teilnehmervertrag schließt die teilnehmende Person. Arbeitgeber erhalten auf Wunsch einen eigenen Unternehmensbereich mit dem Stand je Person, den Unterlagen für den Antrag und der Möglichkeit, den Bescheid hochzuladen.",
+        "Beim Qualifizierungschancengesetz beantragt der Arbeitgeber die Förderung bei der Agentur für Arbeit. Je nach Betriebsgröße kann die Agentur die Lehrgangskosten ganz oder teilweise übernehmen und dem Arbeitgeber einen Zuschuss zum Arbeitsentgelt während der Weiterbildung zahlen. Voraussetzung ist unter anderem, dass die Weiterbildung mehr als 120 Stunden dauert und bei einem zugelassenen Träger stattfindet. Beim Sammelantrag zahlt die Agentur die bewilligten Lehrgangskosten an den Arbeitgeber, der die Rechnung der FDM Akademie erhält; bei einer Einzelförderung mit Bildungsgutschein kann die Agentur direkt an die FDM Akademie zahlen. Wer die Rechnung erhält und wann welcher Betrag fällig wird, klärt die FDM Akademie vor Kursstart anhand des Förderbescheids. Den Teilnehmervertrag schließt die teilnehmende Person. Arbeitgeber erhalten auf Wunsch einen eigenen Unternehmensbereich mit dem Stand je Person, den Unterlagen für den Antrag und der Möglichkeit, den Bescheid hochzuladen.",
     },
     {
       rubrik: "Förderung",
@@ -129,7 +129,7 @@ export function fragen(z: { gesamt: number; vollzeit: number; teilzeit: number; 
       rubrik: "Förderung",
       frage: "Wer bekommt die Rechnung für die Weiterbildung?",
       antwort:
-        "Mit Bildungsgutschein rechnet die FDM Akademie die Lehrgangskosten direkt mit der Agentur für Arbeit oder dem Jobcenter ab. Bei einer bewilligten Förderung für Beschäftigte rechnet sie die bewilligten Lehrgangskosten ebenfalls direkt mit der Agentur für Arbeit ab; der Arbeitgeber erhält nur für einen nicht übernommenen Anteil eine Rechnung. Wer ohne Förderung teilnimmt, erhält die Rechnung selbst oder nennt einen Rechnungsempfänger, zum Beispiel den Arbeitgeber. Die Kosten stehen vorher vollständig im Angebot.",
+        "Mit Bildungsgutschein rechnet die FDM Akademie die Lehrgangskosten direkt mit der Agentur für Arbeit oder dem Jobcenter ab. Bei einer Förderung für Beschäftigte hängt es vom Förderweg ab: Beim Sammelantrag zahlt die Agentur für Arbeit die bewilligten Lehrgangskosten an den Arbeitgeber, der dann die Rechnung erhält; bei einer Einzelförderung mit Bildungsgutschein kann die Agentur direkt an die FDM Akademie zahlen. Für einen nicht übernommenen Anteil erhält der Arbeitgeber ebenfalls eine Rechnung. Wer ohne Förderung teilnimmt, erhält die Rechnung selbst oder nennt einen Rechnungsempfänger, zum Beispiel den Arbeitgeber. Die Kosten stehen vorher vollständig im Angebot.",
     },
     {
       rubrik: "Teilnahme",

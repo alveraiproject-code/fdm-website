@@ -128,7 +128,7 @@ const wege = [
     punkte: [
       "Statt der Schritte 4 und 5 stellt Ihr Arbeitgeber den Antrag bei der Agentur für Arbeit.",
       "Ihr Arbeitgeber erhält dafür einen eigenen Unternehmensbereich.",
-      "Bewilligte Lehrgangskosten rechnen wir direkt mit der Agentur ab.",
+      "Wer die Rechnung erhält, klären wir vor Kursstart anhand des Förderbescheids.",
     ],
     link: { href: "/qcg", text: "Mehr zur Förderung für Beschäftigte" },
   },

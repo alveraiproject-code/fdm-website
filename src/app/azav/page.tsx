@@ -203,8 +203,7 @@ export default function BildungsgutscheinPage() {
               <p className="text-sm leading-relaxed max-w-2xl" style={{ color: "#bbf7d0" }}>
                 Wenn Sie aktuell angestellt sind, kann Ihr Arbeitgeber die Förderung über das
                 Qualifizierungschancengesetz beantragen. Die Agentur für Arbeit kann die Lehrgangskosten je nach
-                Betriebsgröße ganz oder teilweise übernehmen und rechnet sie dann direkt mit uns ab. Über die
-                Förderung entscheidet die Agentur.
+                Betriebsgröße ganz oder teilweise übernehmen. Über die Förderung entscheidet die Agentur.
               </p>
             </div>
             <div className="flex-shrink-0">
